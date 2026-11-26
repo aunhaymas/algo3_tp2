@@ -35,4 +35,22 @@ public class AccionesMechPartidaTest {
         assertFalse(origen.tiene(mech));
         assertTrue(destino.tiene(mech));
     }
+
+    @Test
+    void seSeleccionarUnMechenUnaFaseDistintaAlJugador() {
+        Casilla origen = Casilla.crearEn(0, 0);
+        Casilla destino = Casilla.crearEn(0, 1);
+        Mech mech = new MechDeCombate();
+        origen.recibirPieza(mech);
+
+        Tablero tablero = new Tablero(List.of(origen,destino));
+        Partida partida = new Partida(tablero, new RedElectrica(), List.of(mech));
+        // Fases: vek-jugador-resolucion-emergencia
+        //estamos en fase de Vek
+        partida.seleccionarMechEn(new Coordenada(0, 0));
+        partida.moverMechSeleccionado(new Coordenada(0,1));
+        assertTrue(origen.tiene(mech));
+        assertFalse(destino.tiene(mech));
+    }
+
 }
