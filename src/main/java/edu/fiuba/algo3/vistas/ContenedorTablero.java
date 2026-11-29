@@ -10,9 +10,11 @@ import edu.fiuba.algo3.modelo.mechs.MechDeCombate;
 import edu.fiuba.algo3.modelo.tablero.ParserTablero;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.terrenos.TerrenosFactory;
+import edu.fiuba.algo3.vistas.eventos.MoverMechEventHandler;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.canvas.Canvas;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -35,13 +37,15 @@ public class ContenedorTablero extends VBox {
         this.setPadding(new Insets(25));
 
         Canvas canvasTablero = new Canvas(540, 540);
-        this.inicializarTablero(canvasTablero);
+        Button mover = new Button();
+        mover.setText("Entrar");
+        this.inicializarTablero(canvasTablero, mover);
         this.setMechs();
 
-        this.getChildren().setAll(canvasTablero);
+        this.getChildren().setAll(canvasTablero, mover);
     }
 
-    public void inicializarTablero(Canvas canvasTablero) {
+    public void inicializarTablero(Canvas canvasTablero, Button mover) {
         ParserTablero parserTablero = new ParserTablero(new TerrenosFactory());
         tablero = parserTablero.parsear(List.of(
                 "AAAASSSS",
@@ -55,10 +59,12 @@ public class ContenedorTablero extends VBox {
         ));
         Mech mech1 = new MechDeCombate();
         tablero.colocarPieza(mech1, new Coordenada(3, 4));
-        Mech mech2 = new MechDeCanon();
-        tablero.colocarPieza(mech2, new Coordenada(5, 4));
-        Mech mech3 = new MechDeArtilleria();
-        tablero.colocarPieza(mech3, new Coordenada(7, 3));
+        MoverMechEventHandler botonEntrarEventHandler = new MoverMechEventHandler(observable, tablero, mech1);
+        mover.setOnAction(botonEntrarEventHandler);
+        // Mech mech2 = new MechDeCanon();
+        // tablero.colocarPieza(mech2, new Coordenada(5, 4));
+        // Mech mech3 = new MechDeArtilleria();
+        // tablero.colocarPieza(mech3, new Coordenada(7, 3));
         vistaTablero = new VistaTablero(tablero, canvasTablero, observable);
         observable.agregarObserver(vistaTablero);
         observable.notificarTodos();
