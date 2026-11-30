@@ -41,15 +41,18 @@ public class Partida {
     public void avanzarFase() {
         this.faseActual= this.faseActual.avanzarFase(this);
     }
-    public void ejecutarFaseVek(){
+
+    public void anunciarAtaquesVek(){
         this.emergenciaTurnos.get(0).solicitarEmergenciaEn(tablero);
         this.jugadorVek.anunciarAtaques(this.tablero);
     }
-    public void ejecutarFaseResolucion(){
+
+    public void ejecutarAtaquesVek(){
         this.jugadorVek.ejecutarAtaques(this.tablero);
         // aca tiene sentido que se verifique
         verificarGameOver();
     }
+
     public void siguienteTurno(){
         this.turnoActual+=1;
     }
@@ -58,7 +61,7 @@ public class Partida {
         return this.turnoActual;
     }
 
-    public void ejecutarFaseEmergencia() {
+    public void resolverEmergencia() {
         tablero.resolverEmergencia();
     }
 
