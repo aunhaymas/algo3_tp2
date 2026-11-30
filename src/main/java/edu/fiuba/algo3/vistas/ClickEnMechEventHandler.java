@@ -23,7 +23,7 @@ public class ClickEnMechEventHandler implements EventHandler<MouseEvent> {
         double x = e.getX();
         double y = e.getY();
         if (enRangoX(x) && enRangoY(y))  {
-            observable.deseleccionarTodos(pieza);
+            // observable.deseleccionarTodos(pieza);
             observable.notificarTodos();
         }
     }

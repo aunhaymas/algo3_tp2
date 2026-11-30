@@ -16,9 +16,6 @@ public class VistaCasilla implements Observer {
         this.coordenada = casilla.getCoordenada();
         this.canvas = canvas;
         observable.agregarObserver(this);
-        if (!casilla.estaLibre()) {
-            VistaPieza vistapieza = new VistaPieza(casilla.obtenerPieza(), coordenada, canvas, observable);
-        }
     }
 
     public void dibujar() {
@@ -39,12 +36,8 @@ public class VistaCasilla implements Observer {
     }
 
     @Override 
-    public void update() {
+    public void update(Observable observable) {
         dibujar();
-    }
-
-    @Override 
-    public void deseleccionar(Observer o) {
     }
 
 }

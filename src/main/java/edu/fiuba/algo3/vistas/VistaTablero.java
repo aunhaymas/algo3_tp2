@@ -10,31 +10,22 @@ import javafx.scene.canvas.Canvas;
 public class VistaTablero implements Observer {
     Tablero tablero;
     Canvas canvas;
-    // List<VistaCasilla> casillas;
+
     public VistaTablero(Tablero tablero, Canvas canvas, Observable observable) {
         this.tablero = tablero;
         this.canvas = canvas;
         observable.agregarObserver(this);
         for (Casilla casilla: tablero.iterarCasillas()) {
             VistaCasilla vistaCasilla = new VistaCasilla(casilla, canvas, observable);
-            // vistaCasilla.dibujar();
         }
     }
 
     public void dibujar() {
-        // for (Casilla casilla: tablero.iterarCasillas()) {
-        //     VistaCasilla vistaCasilla = new VistaCasilla(casilla, canvas);
-        //     vistaCasilla.dibujar();
-        // }
     }
 
     @Override 
-    public void update() {
+    public void update(Observable observable) {
         dibujar();
-    }
-
-    @Override 
-    public void deseleccionar(Observer o) {
     }
 
 }

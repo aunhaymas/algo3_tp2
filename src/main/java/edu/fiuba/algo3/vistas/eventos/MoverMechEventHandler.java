@@ -20,9 +20,9 @@ public class MoverMechEventHandler implements EventHandler<ActionEvent> {
     Tablero tablero;
     Mech mech;
 
-    public MoverMechEventHandler(Observable observable, Tablero tablero, Mech mech) {
+    public MoverMechEventHandler(Observable observable, Mech mech) {
         this.observable = observable;
-        this.tablero = tablero;
+        this.tablero = observable.obtenerTablero();
         this.mech = mech;
     }
 
