@@ -20,7 +20,7 @@ public class VistaCasilla implements Observer {
 
     public void dibujar() {
         GraphicsContext gc = canvas.getGraphicsContext2D();
-        gc.setFill(casilla.colorCasilla());
+        gc.setFill(Color.WHEAT);
         gc.fillRect(getCoordenadaX(coordenada),getCoordenadaY(coordenada), 60, 60);
         gc.setStroke(Color.BLACK);
         gc.setLineWidth(5);

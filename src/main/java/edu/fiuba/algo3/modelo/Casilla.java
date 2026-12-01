@@ -11,7 +11,6 @@ import edu.fiuba.algo3.modelo.terrenos.Suelo;
 import edu.fiuba.algo3.modelo.terrenos.TipoTerreno;
 import edu.fiuba.algo3.modelo.unidades.*;
 import edu.fiuba.algo3.modelo.veks.Vek;
-import javafx.scene.paint.Paint;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -67,10 +66,6 @@ public class Casilla implements Atacable,Seleccionable{
 
     public boolean tiene(Pieza pieza) {
         return estado.tienePieza(pieza);
-    }
-
-    public Paint colorCasilla() {
-        return terrenoCasilla.color();
     }
 
     private Trayectoria obtenerTrayectoriaPorDistanciaYDireccion(Direccion direccion, int distancia) {
