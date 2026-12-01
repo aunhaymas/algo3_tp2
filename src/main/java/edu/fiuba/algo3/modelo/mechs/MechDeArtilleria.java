@@ -1,10 +1,10 @@
 package edu.fiuba.algo3.modelo.mechs;
 
-import edu.fiuba.algo3.modelo.armas.Artilleria;
+import edu.fiuba.algo3.modelo.ataques.AtaqueArtilleria;
 
 public class MechDeArtilleria extends Mech {
     public MechDeArtilleria() {
         this.vida = 2;
-        this.arma = new Artilleria();
+        this.ataque = new AtaqueArtilleria();
     }
 }

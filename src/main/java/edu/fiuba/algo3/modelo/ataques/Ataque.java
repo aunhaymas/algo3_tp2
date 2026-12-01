@@ -1,15 +1,19 @@
 package edu.fiuba.algo3.modelo.ataques;
 
+import edu.fiuba.algo3.modelo.Casilla;
 import edu.fiuba.algo3.modelo.Coordenada;
 import edu.fiuba.algo3.modelo.Direccion;
+import edu.fiuba.algo3.modelo.Recorrer;
+import edu.fiuba.algo3.modelo.Trayectoria;
 import edu.fiuba.algo3.modelo.empujes.Empuje;
 import edu.fiuba.algo3.modelo.empujes.EmpujeEfectivo;
 import edu.fiuba.algo3.modelo.empujes.EmpujeNulo;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
+import edu.fiuba.algo3.modelo.Recorrer;
 
-public class Ataque {
+public abstract class Ataque implements Recorrer {
     protected int danio;
-    private final Empuje empuje;
+    protected Empuje empuje;
 
     public Ataque(int danio) {
         this.danio = danio;
@@ -28,10 +32,17 @@ public class Ataque {
     public int getDanio() {
         return this.danio;
     }
+
     public void aplicarEfecto(Unidad unidad){}
+
     public void efectuarAtaque(Unidad unidad) {
         unidad.recibirDaño(danio);
     }
+
+    public abstract boolean puedeAtacar(Trayectoria trayectoria);
+
+    @Override
+    public void recorrer(Trayectoria trayectoria) {}
 
     public Empuje generarEmpujeDesde(Coordenada origen) {
         return this.empuje.prepararDesde(origen);
