@@ -1,7 +1,7 @@
 package edu.fiuba.algo3.entrega_2;
 
 import edu.fiuba.algo3.modelo.*;
-import edu.fiuba.algo3.modelo.armas.Punio;
+import edu.fiuba.algo3.modelo.ataques.AtaquePunio;
 import edu.fiuba.algo3.modelo.mechs.Mech;
 import edu.fiuba.algo3.modelo.veks.Luciernaga;
 import org.junit.jupiter.api.Test;
@@ -19,7 +19,7 @@ public class CasoDeUso5Test {
         Coordenada coordenadaBlanco = new Coordenada(4, 5);
 
         Luciernaga luciernaga = new Luciernaga();
-        Mech blanco = new Mech(6, 3, new Punio());
+        Mech blanco = new Mech(6, 3, new AtaquePunio());
 
         Casilla casillaLuciernaga = new Casilla(coordenadaLuciernaga);
         casillaLuciernaga.recibirPieza(luciernaga);
@@ -41,7 +41,7 @@ public class CasoDeUso5Test {
         Coordenada coordenadaBlanco = new Coordenada(4, 5);
 
         Luciernaga luciernaga = new Luciernaga();
-        Mech blanco = new Mech(6, 3, new Punio());
+        Mech blanco = new Mech(6, 3, new AtaquePunio());
 
         Casilla casillaLuciernaga = new Casilla(coordenadaLuciernaga);
         casillaLuciernaga.recibirPieza(luciernaga);

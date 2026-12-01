@@ -6,6 +6,7 @@ import edu.fiuba.algo3.modelo.Seleccionador;
 import edu.fiuba.algo3.modelo.unidades.TerrestreVek;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 import edu.fiuba.algo3.modelo.veks.comportamiento.*;
+import edu.fiuba.algo3.modelo.ataques.*;
 
 import java.util.List;
 
@@ -16,11 +17,13 @@ public class Vek extends Unidad {
 	// Temporal
 	public Vek() {
 		this(3, 3);
+		this.ataque = new AtaqueNulo();
 	}
 
 	public Vek(int vida, int movimientos) {
 		super(vida, movimientos);
 		this.anuncioAtaque = new AnuncioNulo();
+		this.ataque = new AtaqueNulo();
 		this.tipoMovimiento = new TerrestreVek();
 	}
 

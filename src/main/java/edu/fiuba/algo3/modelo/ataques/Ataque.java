@@ -11,9 +11,9 @@ import edu.fiuba.algo3.modelo.empujes.EmpujeNulo;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 import edu.fiuba.algo3.modelo.Recorrer;
 
-public class Ataque implements Recorrer {
+public abstract class Ataque implements Recorrer {
     protected int danio;
-    private final Empuje empuje;
+    protected Empuje empuje;
 
     public Ataque(int danio) {
         this.danio = danio;
@@ -38,6 +38,8 @@ public class Ataque implements Recorrer {
     public void efectuarAtaque(Unidad unidad) {
         unidad.recibirDaño(danio);
     }
+
+    public abstract boolean puedeAtacar(Trayectoria trayectoria);
 
     @Override
     public void recorrer(Trayectoria trayectoria) {}
