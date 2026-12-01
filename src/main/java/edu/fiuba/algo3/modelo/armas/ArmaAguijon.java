@@ -6,13 +6,9 @@ import edu.fiuba.algo3.modelo.ataques.AtaqueAcido;
 import edu.fiuba.algo3.modelo.ataques.AtaqueAguijon;
 import edu.fiuba.algo3.modelo.ataques.AtaqueMordida;
 import edu.fiuba.algo3.modelo.unidades.Atacable;
-import edu.fiuba.algo3.modelo.unidades.Dañable;
+
 
 public class ArmaAguijon extends Arma{
-    @Override
-    public void atacar(Dañable objetivo) {
-
-    }
 
     @Override
     public void recorrer(Trayectoria trayectoria) {

@@ -11,7 +11,7 @@ import edu.fiuba.algo3.modelo.excepciones.CantidadMovimientosInvalidaException;
 import edu.fiuba.algo3.modelo.excepciones.PuntosVidaInvalidoException;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 
-public abstract class Unidad implements Dañable, Pieza,Atacable {
+public abstract class Unidad implements Pieza,Atacable {
 	protected int vida;
 	protected int movimientos;
 	protected EstadoUnidad estadoUnidad;
