@@ -5,7 +5,7 @@ import edu.fiuba.algo3.modelo.partida.Partida;
 public class FaseVek implements FaseTurno{
     @Override
     public FaseTurno avanzarFase(Partida p) {
-        p.ejecutarFaseVek();
+        p.anunciarAtaquesVek();
         return new FaseJugador();
     }
 }

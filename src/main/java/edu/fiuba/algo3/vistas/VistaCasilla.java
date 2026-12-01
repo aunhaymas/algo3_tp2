@@ -7,14 +7,15 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
-public class VistaCasilla {
+public class VistaCasilla implements Observer {
     Casilla casilla;
     Coordenada coordenada;
     Canvas canvas;
-    public VistaCasilla(Casilla casilla, Canvas canvas) {
+    public VistaCasilla(Casilla casilla, Canvas canvas, Observable observable) {
         this.casilla = casilla;
         this.coordenada = casilla.getCoordenada();
         this.canvas = canvas;
+        observable.agregarObserver(this);
     }
 
     public void dibujar() {
@@ -27,11 +28,16 @@ public class VistaCasilla {
     }
 
     public int getCoordenadaX(Coordenada coordenada) {
-        return (coordenada.getX() - 1)*60;
+        return (coordenada.getX())*60;
     }
 
     public int getCoordenadaY(Coordenada coordenada) {
-        return (coordenada.getY() - 1)*60;
+        return (coordenada.getY())*60;
+    }
+
+    @Override 
+    public void update(Observable observable) {
+        dibujar();
     }
 
 }

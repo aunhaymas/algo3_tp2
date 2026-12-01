@@ -15,7 +15,6 @@ public class Montaña implements TipoTerreno {
         return false; 
     }
 
-    @Override
     public boolean puedeTerminarAca(TipoMovimiento mov) {
         return false;
     }

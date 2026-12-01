@@ -15,7 +15,6 @@ public class Agua implements TipoTerreno{
         return true; 
     }
 
-    @Override
     public boolean puedeTerminarAca(TipoMovimiento mov) {
         return mov.puedeTerminarEnAgua();
     }

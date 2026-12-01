@@ -15,7 +15,6 @@ public class Acido implements TipoTerreno{
         return true; 
     }
 
-    @Override
     public boolean puedeTerminarAca(TipoMovimiento mov) {
 
         return mov.puedeTerminarEnAcido();

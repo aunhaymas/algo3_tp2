@@ -3,6 +3,11 @@ package edu.fiuba.algo3.vistas;
 import java.util.List;
 
 import edu.fiuba.algo3.SystemInfo;
+import edu.fiuba.algo3.modelo.Coordenada;
+import edu.fiuba.algo3.modelo.mechs.Mech;
+import edu.fiuba.algo3.modelo.mechs.MechDeArtilleria;
+import edu.fiuba.algo3.modelo.mechs.MechDeCanon;
+import edu.fiuba.algo3.modelo.mechs.MechDeCombate;
 import edu.fiuba.algo3.modelo.tablero.ParserTablero;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.terrenos.TerrenosFactory;
@@ -22,7 +27,7 @@ public class App extends Application {
         // var javaVersion = SystemInfo.javaVersion();
         // var javafxVersion = SystemInfo.javafxVersion();
 
-        ContenedorTablero contenedorTablero = new ContenedorTablero(stage, getTablero());
+        ContenedorTablero contenedorTablero = new ContenedorTablero(stage);
         var scene = new Scene(contenedorTablero, 640, 640);
 
         ContenedorBienvenido contenedorBienvenido = new ContenedorBienvenido(stage, scene);
@@ -35,22 +40,6 @@ public class App extends Application {
 
     public static void main(String[] args) {
         launch();
-    }
-
-    public Tablero getTablero() {
-        
-        ParserTablero parserTablero = new ParserTablero(new TerrenosFactory());
-        Tablero tablero = parserTablero.parsear(List.of(
-                "SSSSSSSS",
-                "SSSSSSSS",
-                "SSSSSSSS",
-                "SSSSSSSS",
-                "SSSSSSSS",
-                "SSSSSSSS",
-                "SSSSSSSS",
-                "SSSSSSSS"
-        ));
-        return tablero;
     }
 
 }

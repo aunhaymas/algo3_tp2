@@ -14,7 +14,6 @@ public class Suelo implements TipoTerreno{
         return true; 
     }
 
-    @Override
     public boolean puedeTerminarAca(TipoMovimiento mov) {
         return true;
     }

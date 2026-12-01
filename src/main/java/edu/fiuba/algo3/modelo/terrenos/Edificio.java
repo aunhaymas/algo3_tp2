@@ -18,8 +18,7 @@ public class Edificio implements TipoTerreno {
     public boolean esTransitable() { 
         return false; 
     }
-
-    @Override
+    
     public boolean puedeTerminarAca(TipoMovimiento mov) {
         return false;
     }
