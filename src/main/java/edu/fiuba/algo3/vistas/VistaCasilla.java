@@ -11,11 +11,10 @@ public class VistaCasilla implements Observer {
     Casilla casilla;
     Coordenada coordenada;
     Canvas canvas;
-    public VistaCasilla(Casilla casilla, Canvas canvas, Observable observable) {
+    public VistaCasilla(Casilla casilla, Canvas canvas) {
         this.casilla = casilla;
         this.coordenada = casilla.getCoordenada();
         this.canvas = canvas;
-        observable.agregarObserver(this);
     }
 
     public void dibujar() {

@@ -19,11 +19,10 @@ public class VistaPieza implements Observer {
     Coordenada coordenada;
     Canvas canvas;
     boolean seleccionado;
-    public VistaPieza(Pieza pieza, Coordenada coordenada, Canvas canvas, Observable observable) {
+    public VistaPieza(Pieza pieza, Coordenada coordenada, Canvas canvas) {
         this.pieza = pieza;
         this.coordenada = coordenada;
         this.canvas = canvas;
-        observable.agregarObserver(this);
     }
 
     public void dibujar() {

@@ -11,13 +11,9 @@ public class VistaTablero implements Observer {
     Tablero tablero;
     Canvas canvas;
 
-    public VistaTablero(Tablero tablero, Canvas canvas, Observable observable) {
+    public VistaTablero(Tablero tablero, Canvas canvas) {
         this.tablero = tablero;
         this.canvas = canvas;
-        observable.agregarObserver(this);
-        for (Casilla casilla: tablero.iterarCasillas()) {
-            VistaCasilla vistaCasilla = new VistaCasilla(casilla, canvas, observable);
-        }
     }
 
     public void dibujar() {
