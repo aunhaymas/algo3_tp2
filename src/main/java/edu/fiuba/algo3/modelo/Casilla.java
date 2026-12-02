@@ -4,6 +4,7 @@ import edu.fiuba.algo3.modelo.ataques.Ataque;
 import edu.fiuba.algo3.modelo.empujes.*;
 import edu.fiuba.algo3.modelo.estadoCasilla.EstadoCasilla;
 import edu.fiuba.algo3.modelo.estadoCasilla.EstadoOcupada;
+import edu.fiuba.algo3.modelo.estadoCasilla.EstadoEmergencia;
 import edu.fiuba.algo3.modelo.estadoCasilla.EstadoVacia;
 import edu.fiuba.algo3.modelo.excepciones.TrayectoriaInvalidaException;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
@@ -104,6 +105,10 @@ public class Casilla implements Atacable,Seleccionable{
 
     public boolean estaLibre() {
         return this.estado.estaLibre();
+    }
+
+    public boolean esEmergencia() {
+        return this.estado instanceof EstadoEmergencia;
     }
 
     public void recibirPieza(Pieza pieza) {

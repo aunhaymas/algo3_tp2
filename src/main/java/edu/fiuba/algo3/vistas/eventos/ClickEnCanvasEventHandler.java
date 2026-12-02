@@ -2,6 +2,7 @@ package edu.fiuba.algo3.vistas.eventos;
 
 import edu.fiuba.algo3.modelo.Coordenada;
 import edu.fiuba.algo3.modelo.Observable;
+import edu.fiuba.algo3.modelo.partida.Partida;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.canvas.Canvas;
@@ -11,11 +12,11 @@ import javafx.scene.input.MouseEvent;
 public class ClickEnCanvasEventHandler implements EventHandler<MouseEvent> {
 
     Canvas canvas;
-    Observable observable;
+    Partida partida;
 
-    public ClickEnCanvasEventHandler(Canvas canvas, Observable observable) {
+    public ClickEnCanvasEventHandler(Canvas canvas, Partida partida) {
         this.canvas = canvas;
-        this.observable = observable;
+        this.partida = partida;
     }
 
     @Override 
@@ -23,8 +24,8 @@ public class ClickEnCanvasEventHandler implements EventHandler<MouseEvent> {
         double x = e.getX();
         double y = e.getY();
         Coordenada coordenadaClick = obtenerCoordenadaClick(x, y);
-        observable.seleccionarMechEn(coordenadaClick);
-        observable.notificarTodos();
+        partida.seleccionarMechEn(coordenadaClick);
+        partida.notificarTodos();
     }
 
     private Coordenada obtenerCoordenadaClick(double x, double y) {

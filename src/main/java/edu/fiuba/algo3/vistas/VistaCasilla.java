@@ -31,7 +31,7 @@ public class VistaCasilla {
         gc.setStroke(Color.BLACK);
         gc.setLineWidth(5);
         gc.strokeRect(getCoordenadaX(),getCoordenadaY(), 60, 60);
-        if (casilla.estaLibre()) {
+        if (casilla.estaLibre() || casilla.esEmergencia()) {
             this.vistaPieza = null;
         } else {
             this.vistaPieza = new VistaPieza(casilla.obtenerPieza(), canvas);

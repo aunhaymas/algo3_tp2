@@ -33,7 +33,6 @@ public class App extends Application {
         ContenedorBienvenido contenedorBienvenido = new ContenedorBienvenido(stage, scene);
         var bienvenida = new Scene(contenedorBienvenido, 480, 220);
 
-        // var label = new Label("Hello, JavaFX " + javafxVersion + ", running on Java " + javaVersion + ".");
         stage.setScene(bienvenida);
         stage.show();
     }
