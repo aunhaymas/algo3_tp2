@@ -11,7 +11,6 @@ import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.terrenos.TerrenosFactory;
 import edu.fiuba.algo3.modelo.unidades.Pieza;
 import edu.fiuba.algo3.modelo.veks.Vek;
-import edu.fiuba.algo3.vistas.Observer;
 import edu.fiuba.algo3.vistas.eventos.MoverMechEventHandler;
 
 public abstract class Observable {
