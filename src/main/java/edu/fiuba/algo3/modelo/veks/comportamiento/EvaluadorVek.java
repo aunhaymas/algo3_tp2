@@ -14,9 +14,9 @@ public class EvaluadorVek implements Evaluador{
 
 
     @Override
-    public Decision tomarDecision(List<Opcion> opciones, Vek vek) {
+    public AnuncioDeAtaque tomarDecision(List<Opcion> opciones, Vek vek) {
         for (Opcion opcion:opciones) opcion.evaluarse(this);
-        return seleccionarMejorOpcion(vek);
+        return seleccionarMejorOpcion(vek).ejecutar();
     }
 
     private Decision seleccionarMejorOpcion(Vek vek) {

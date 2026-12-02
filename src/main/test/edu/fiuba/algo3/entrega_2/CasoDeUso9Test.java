@@ -69,8 +69,7 @@ public class CasoDeUso9Test {
         casillaEdificio.recibirPieza(edificio);
         casillavek.recibirPieza(vek);
         Opcion opcionAtaqueEdificio = new OpcionAtaqueEdificio(aEdificio,new Coordenada(1,0));
-        Decision decisionTomada= vek.tomarDecision(List.of(opcionAtaqueEdificio));
-        decisionTomada.ejecutar();
+        vek.tomarDecision(List.of(opcionAtaqueEdificio));
         assertFalse(casillaEsperada.estaLibre());
         assertTrue(casillavek.estaLibre());
     }
@@ -96,8 +95,7 @@ public class CasoDeUso9Test {
 
         Opcion  opcionAtaqueEdificio = new OpcionAtaqueEdificio(aEdificio,new Coordenada(1,0));
         Opcion  opcionAtaqueMech = new OpcionAtaqueMech(aMech,new Coordenada(4,0));
-        Decision decisionTomada= vek.tomarDecision(List.of(opcionAtaqueMech,opcionAtaqueEdificio));
-        AnuncioDeAtaque anuncioDeAtaque =decisionTomada.ejecutar();
+        AnuncioDeAtaque anuncioDeAtaque= vek.tomarDecision(List.of(opcionAtaqueMech,opcionAtaqueEdificio));
         anuncioDeAtaque.ejecutarAtaque(new Tablero(List.of(casillavek,casillamech,casillaEdificio,casillaEsperada)));
         assertFalse(casillaEsperada.estaLibre());
         assertTrue(casillavek.estaLibre());
@@ -126,8 +124,7 @@ public class CasoDeUso9Test {
 
         Opcion  opcionAcercarseAEdificio = new OpcionAcercarseAEdificio(aEdificio);
         Opcion  opcionAtaqueMech = new OpcionAtaqueMech(aMech,new Coordenada(4,0));
-        Decision decisionTomada= vek.tomarDecision(List.of(opcionAcercarseAEdificio,opcionAtaqueMech));
-        AnuncioDeAtaque anuncioDeAtaque= decisionTomada.ejecutar(); //Puede retonar un ataque o no
+        AnuncioDeAtaque anuncioDeAtaque= vek.tomarDecision(List.of(opcionAcercarseAEdificio,opcionAtaqueMech));
         anuncioDeAtaque.ejecutarAtaque(tablero);
         assertFalse(casillavek.estaLibre());
         assertTrue(casillaEsperada.estaLibre());

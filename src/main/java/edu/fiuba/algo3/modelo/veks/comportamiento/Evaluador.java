@@ -8,7 +8,7 @@ import edu.fiuba.algo3.modelo.veks.Vek;
 import java.util.List;
 
 public interface Evaluador {
-    Decision tomarDecision(List<Opcion> opciones, Vek vek);
+    AnuncioDeAtaque tomarDecision(List<Opcion> opciones, Vek vek);
 
     void evaluarOpcionAtaqueMech(OpcionAtaqueMech opcion);
     void evaluarOpcionAtaqueEdificio(OpcionAtaqueEdificio opcion);
