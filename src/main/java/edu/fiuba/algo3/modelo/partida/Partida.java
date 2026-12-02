@@ -96,5 +96,8 @@ public class Partida {
     public void moverMechSeleccionado(Coordenada destino) {
         this.faseActual.moverMech(tablero, destino);
     }
+    public void atacar(Coordenada objetivo){
+        this.faseActual.atacar(this.tablero, objetivo);
+    }
 
 }

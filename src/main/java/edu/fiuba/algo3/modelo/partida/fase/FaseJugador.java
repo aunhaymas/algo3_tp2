@@ -4,10 +4,8 @@ import edu.fiuba.algo3.modelo.Coordenada;
 import edu.fiuba.algo3.modelo.mechs.Mech;
 import edu.fiuba.algo3.modelo.partida.Partida;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
-import javafx.scene.control.Tab;
 
 public class FaseJugador implements FaseTurno {
-    private Tablero tablero;
     private Coordenada coordenadaSeleccionada;
     private Mech mechSeleccionado;
     @Override
@@ -18,6 +16,7 @@ public class FaseJugador implements FaseTurno {
     @Override
     public void moverMech(Tablero tablero, Coordenada destino){
         tablero.moverPieza(this.coordenadaSeleccionada,destino);
+        this.coordenadaSeleccionada = destino;
     }
     @Override
     public FaseTurno terminarTurno(Partida p) {
@@ -27,6 +26,11 @@ public class FaseJugador implements FaseTurno {
     public void seleccionarMech(Mech seleccionado, Coordenada coord) {
         this.mechSeleccionado = seleccionado;
         this.coordenadaSeleccionada=coord;
+    }
+    @Override
+    public void atacar(Tablero tablero, Coordenada destino) {
+
+        this.mechSeleccionado.atacar(tablero,destino);
     }
 
 }
