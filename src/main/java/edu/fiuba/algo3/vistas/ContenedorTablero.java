@@ -10,6 +10,7 @@ import edu.fiuba.algo3.modelo.mechs.MechDeCombate;
 import edu.fiuba.algo3.modelo.tablero.ParserTablero;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.terrenos.TerrenosFactory;
+import edu.fiuba.algo3.vistas.eventos.ClickEnCanvasEventHandler;
 import edu.fiuba.algo3.vistas.eventos.MoverMechEventHandler;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -39,41 +40,15 @@ public class ContenedorTablero extends VBox {
         this.canvasTablero = new Canvas(540, 540);
         Button mover = new Button();
         mover.setText("Mover");
-        this.inicializarTablero();
-        this.setMechs(mover);
+        observable.inicializarTablero(canvasTablero);
+        observable.setMechs(canvasTablero, mover);
+        observable.setPartida();
+        observable.avanzarPartida(); // Corre la fase vek
+        
+        ClickEnCanvasEventHandler clickEnCanvasEventHandler = new ClickEnCanvasEventHandler(canvasTablero, observable);
+        canvasTablero.setOnMouseClicked(clickEnCanvasEventHandler);
 
         this.getChildren().setAll(this.canvasTablero, mover);
-    }
-
-    public void inicializarTablero() {
-        ParserTablero parserTablero = new ParserTablero(new TerrenosFactory());
-        Tablero tablero = parserTablero.parsear(List.of(
-                "AAAASSSS",
-                "AAAASSSS",
-                "AASSSÁSS",
-                "AASSSSSS",
-                "SSESESES",
-                "SSSSSSSS",
-                "SSESESES",
-                "MMMMMMMM"
-        ));
-        observable.setTablero(tablero);
-        VistaTablero vistaTablero = new VistaTablero(tablero, canvasTablero, observable);
-        observable.notificarTodos();
-    }
-
-    public void setMechs(Button mover) {
-        Mech mech1 = new MechDeCombate();
-        Coordenada coordenada1 = new Coordenada(3, 4);
-        observable.colocarMech(mech1, coordenada1);
-        VistaPieza vistaPieza = new VistaPieza(mech1, coordenada1, canvasTablero, observable);
-        MoverMechEventHandler botonEntrarEventHandler = new MoverMechEventHandler(observable, mech1);
-        mover.setOnAction(botonEntrarEventHandler);
-        observable.notificarTodos();
-        // Mech mech2 = new MechDeCanon();
-        // tablero.colocarPieza(mech2, new Coordenada(5, 4));
-        // Mech mech3 = new MechDeArtilleria();
-        // tablero.colocarPieza(mech3, new Coordenada(7, 3));
     }
 
 }
