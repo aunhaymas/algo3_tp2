@@ -100,4 +100,7 @@ public class Partida {
         this.faseActual.atacar(this.tablero, objetivo);
     }
 
+    public void deshacerMovimiento() {
+        this.faseActual.deshacer(this);
+    }
 }

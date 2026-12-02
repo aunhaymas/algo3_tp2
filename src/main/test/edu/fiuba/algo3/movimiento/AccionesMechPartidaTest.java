@@ -77,4 +77,24 @@ public class AccionesMechPartidaTest {
         assertEquals(1,vek.getVida());
         assertFalse(destino.estaLibre());
     }
+    @Test
+    void enFaseJugadorSePuedeDeshacerElMovimientoDeUnMechQueTodaviaNoAtaco() {
+        Casilla origen = Casilla.crearEn(0, 0);
+        Casilla destino = Casilla.crearEn(0, 1);
+        Mech mech = new MechDeCombate();
+        origen.recibirPieza(mech);
+
+        Tablero tablero = new Tablero(List.of(origen, destino));
+        Partida partida = new Partida(tablero, new RedElectrica(), List.of(mech));
+        partida.avanzarFase(); // entra a FaseJugador
+
+        partida.seleccionarMechEn(new Coordenada(0, 0));
+        partida.moverMechSeleccionado(new Coordenada(0, 1));
+        assertTrue(destino.tiene(mech));
+
+        partida.deshacerMovimiento();
+
+        assertTrue(origen.tiene(mech));
+        assertFalse(destino.tiene(mech));
+    }
 }

@@ -1,5 +1,7 @@
 package edu.fiuba.algo3.modelo.partida.fase;
 
+import edu.fiuba.algo3.modelo.Comando;
+import edu.fiuba.algo3.modelo.ComandoMover;
 import edu.fiuba.algo3.modelo.Coordenada;
 import edu.fiuba.algo3.modelo.mechs.Mech;
 import edu.fiuba.algo3.modelo.partida.Partida;
@@ -8,6 +10,7 @@ import edu.fiuba.algo3.modelo.tablero.Tablero;
 public class FaseJugador implements FaseTurno {
     private Coordenada coordenadaSeleccionada;
     private Mech mechSeleccionado;
+    private ComandoMover comandoMover; // para guardar el movimiento y cancelar
     @Override
     public FaseTurno avanzarFase(Partida p) {
         return new FaseResolucion();
@@ -15,7 +18,8 @@ public class FaseJugador implements FaseTurno {
 
     @Override
     public void moverMech(Tablero tablero, Coordenada destino){
-        tablero.moverPieza(this.coordenadaSeleccionada,destino);
+        this.comandoMover = new ComandoMover(mechSeleccionado,tablero.crearTrayectoria(coordenadaSeleccionada,destino));
+        comandoMover.ejecutar();
         this.coordenadaSeleccionada = destino;
     }
     @Override
@@ -29,8 +33,12 @@ public class FaseJugador implements FaseTurno {
     }
     @Override
     public void atacar(Tablero tablero, Coordenada destino) {
-
         this.mechSeleccionado.atacar(tablero,destino);
+    }
+
+    @Override
+    public void deshacer(Partida p) {
+        comandoMover.deshacer(); // mech ya lanza exception si se intenta deshacer 2 veces
     }
 
 }
