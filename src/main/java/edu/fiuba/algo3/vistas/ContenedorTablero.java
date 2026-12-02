@@ -13,8 +13,13 @@ import edu.fiuba.algo3.modelo.partida.Partida;
 import edu.fiuba.algo3.modelo.tablero.ParserTablero;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.terrenos.TerrenosFactory;
+import edu.fiuba.algo3.modelo.veks.Saltador;
+import edu.fiuba.algo3.modelo.veks.Avispon;
+import edu.fiuba.algo3.modelo.veks.Luciernaga;
+import edu.fiuba.algo3.modelo.veks.Vek;
 import edu.fiuba.algo3.vistas.eventos.ClickEnCanvasEventHandler;
 import edu.fiuba.algo3.vistas.eventos.MoverMechEventHandler;
+import edu.fiuba.algo3.vistas.eventos.AvanzarFaseEventHandler;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.canvas.Canvas;
@@ -42,8 +47,8 @@ public class ContenedorTablero extends VBox {
 
         this.canvasTablero = new Canvas(540, 540);
         Button mover = new Button();
-        mover.setText("Mover");
-        setPartida1(mover); // Temporalmente recibe el boton.
+        mover.setText("Avanzar Fase");
+        setPartida2(mover); // Temporalmente recibe el boton.
         partida.notificarTodos();
         // observable.avanzarPartida(); // Corre la fase vek
         
@@ -54,7 +59,16 @@ public class ContenedorTablero extends VBox {
     }
 
     public void setPartida1(Button mover) {
-        Tablero tablero = this.inicializarTablero1();
+        Tablero tablero = this.inicializarTablero(List.of(
+                "AAAASSSS",
+                "AAAASSSS",
+                "AASSSÁSS",
+                "AASSSSSS",
+                "SSESESES",
+                "SSSSSSSS",
+                "SSESESES",
+                "MMMMMMMM"
+        ));
         List<Mech> mechs = this.setMechs(tablero);
         redElectrica = new RedElectrica();
         partida = new Partida(tablero, redElectrica, mechs);
@@ -66,19 +80,9 @@ public class ContenedorTablero extends VBox {
         mover.setOnAction(botonEntrarEventHandler);
     }
 
-    public Tablero inicializarTablero1() {
+    public Tablero inicializarTablero(List<String> lineas) {
         ParserTablero parserTablero = new ParserTablero(new TerrenosFactory());
-        Tablero tablero = parserTablero.parsear(List.of(
-                "AAAASSSS",
-                "AAAASSSS",
-                "AASSSÁSS",
-                "AASSSSSS",
-                "SSESESES",
-                "SSSSSSSS",
-                "SSESESES",
-                "MMMMMMMM"
-        ));
-        return tablero;
+        return parserTablero.parsear(lineas);
     }
 
     public List<Mech> setMechs(Tablero tablero) {
@@ -87,6 +91,44 @@ public class ContenedorTablero extends VBox {
         tablero.colocarPieza(mech1, coordenada1);
 
         return List.of(mech1);
+    }
+
+    public void setPartida2(Button avanzar) {
+        Tablero tablero = this.inicializarTablero(List.of(
+                "SSMMMMSS",
+                "SSSSSSSS",
+                "SSESSESS",
+                "SSSSSSSS",
+                "SSESSESS",
+                "SMSMSSMS",
+                "SÁESSEÁS",
+                "SÁMMMMÁS"
+        ));
+        List<Vek> veks = this.setVeks(tablero);
+        redElectrica = new RedElectrica();
+        partida = new Partida(tablero, redElectrica, List.of());
+        VistaTablero vistaTablero = new VistaTablero(tablero, canvasTablero);
+        partida.agregarObserver(vistaTablero);
+
+        // Set the event handler for the "Mover" button
+        AvanzarFaseEventHandler botonEntrarEventHandler = new AvanzarFaseEventHandler(partida);
+        avanzar.setOnAction(botonEntrarEventHandler);
+    }
+
+    public List<Vek> setVeks(Tablero tablero) {
+        Vek vek1 = new Saltador();
+        Coordenada coordenada1 = new Coordenada(3, 4);
+        tablero.solicitarEmergenciaEn(coordenada1, vek1);
+
+        Vek vek2 = new Avispon();
+        Coordenada coordenada2 = new Coordenada(3, 1);
+        tablero.solicitarEmergenciaEn(coordenada2, vek2);
+
+        Vek vek3 = new Luciernaga();
+        Coordenada coordenada3 = new Coordenada(4, 3);
+        tablero.solicitarEmergenciaEn(coordenada3, vek3);
+
+        return List.of(vek1, vek2, vek3);
     }
 
 }

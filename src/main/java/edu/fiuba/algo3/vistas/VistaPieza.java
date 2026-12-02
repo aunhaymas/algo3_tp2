@@ -39,7 +39,7 @@ public class VistaPieza {
             // }
         }
         else if (pieza instanceof Vek) {
-            gc.setFill(Color.LIMEGREEN);
+            gc.setFill(Color.GREEN);
             gc.fillOval(getCoordenadaX(coordenada),getCoordenadaY(coordenada), 30, 30);
         }
     }

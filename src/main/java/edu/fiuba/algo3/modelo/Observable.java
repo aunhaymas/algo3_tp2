@@ -13,8 +13,6 @@ import edu.fiuba.algo3.modelo.unidades.Pieza;
 import edu.fiuba.algo3.modelo.veks.Vek;
 import edu.fiuba.algo3.vistas.Observer;
 import edu.fiuba.algo3.vistas.eventos.MoverMechEventHandler;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.control.Button;
 
 public abstract class Observable {
     private List<Observer> vistas = new ArrayList<>();
