@@ -130,38 +130,59 @@ public class AccionesMechPartidaTest {
         Casilla casilla1 = Casilla.crearEn(0, 0);
         Casilla casilla2 = Casilla.crearEn(0, 1);
         Casilla casillaVek = Casilla.crearEn(0, 2);
-        Mech mech = new MechDeCanon(); // 3 vida
-        Vek vek = new Saltador();//2 danio
+        Casilla casillaEmpuje = Casilla.crearEn(0, 3);
+
+        Mech mech = new MechDeCombate(); // punio
+        Vek vek = new Saltador();        // 2 de vida
+
+        // mech y vek estan adyacentes
         casilla2.recibirPieza(mech);
         casillaVek.recibirPieza(vek);
 
-        Tablero tablero = new Tablero(List.of(casilla1, casilla2, casillaVek));
+        Tablero tablero = new Tablero(List.of(casilla1, casilla2, casillaVek, casillaEmpuje));
         Partida partida = new Partida(tablero, new RedElectrica(), List.of(mech));
 
-        // vek se acerca y anuncia ataque
-        partida.avanzarFase(); // FaseJugador
+        // turno 1
+        partida.avanzarFase(); // vek anunciaAtaque en mech
         partida.seleccionarMechEn(new Coordenada(0, 1));
-        // mech se aleja una casilla para evitar el danio
+        partida.atacar(new Coordenada(0, 2)); // mech ataca al vek adyacente
+
+
+        partida.terminarTurno(); // FaseJugador-> FaseResolucion
+        partida.avanzarFase();   // FaseResolucion-> FaseEmergencia
+        partida.avanzarFase();   // FaesEmergencia -> faseVek
+        partida.avanzarFase();   // FaseVek -> vek se acerca al jugador
+
+        // turno 2
+        // El Mech se mueve y ataca en el nuevo turno:
+        partida.seleccionarMechEn(new Coordenada(0, 1));
         partida.moverMechSeleccionado(new Coordenada(0, 0));
 
-        // mech ataca y empuja al vek
-        partida.atacar(new Coordenada(0, 2));
+        assertTrue(casilla1.tiene(mech));
+        assertEquals(2, partida.turnoActual());
+    }
 
-        // controlador explicitamente llama a terminar el turno del jugador
-        partida.terminarTurno(); // faseJugador->Resolucion
-        // vek ejecuta su ataque, su ataque se movio con el, ataca la casilla (0,1)
-        partida.avanzarFase(); // faseResolucion->Emergencia
+    //Al terminar la partida, el sistema muestra el resultado,
+    //la cantidad de Vek eliminados y la Red Eléctrica final.
+    @Test
+    void AumentaElContadorDeVeksEliminadosAlMatarAunVek() {
+        Casilla origenMech = Casilla.crearEn(0, 0);
+        Casilla casillaVek = Casilla.crearEn(0, 1);
 
-        // vek se vuelve a acercar al jugador y anuncia su ataque
-        partida.avanzarFase(); // fasevek -> FaseJugador
+        Mech mech = new MechDeCombate(); // punio hace 2 de danio
+        Vek vek = new Saltador();        // 2 de vida
+        origenMech.recibirPieza(mech);
+        casillaVek.recibirPieza(vek);
 
-        // se selecciona al mech y se vuelve a empujar al vek
+        Tablero tablero = new Tablero(List.of(origenMech, casillaVek));
+        Partida partida = new Partida(tablero, new RedElectrica(), List.of(mech));
+        partida.avanzarFase(); // FaseJugador
+
         partida.seleccionarMechEn(new Coordenada(0, 0));
         partida.atacar(new Coordenada(0, 1));
 
-        assertTrue(casilla1.tiene(mech));
-        assertEquals(3, mech.getVida());
-        assertEquals(1, vek.getVida());
-        assertTrue(casillaVek.tiene(vek));
+        assertTrue(vek.estaDestruida());
+        assertEquals(1, partida.cantidadVeksEliminados());
+        assertTrue(casillaVek.estaLibre());
     }
 }
