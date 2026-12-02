@@ -34,6 +34,13 @@ El sistema verifica las condiciones de fin de partida al final de cada Fase de R
     Los tres Mechs son destruidos.                              Derrota
 
 
+
+Fase Vek: cada Vek vivo se mueve y anuncia la casilla que atacará. El sistema marca también la casilla donde emergerá el próximo Vek.
+Fase del Jugador: el jugador activa sus Mechs en el orden que elija. Cada Mech puede moverse y atacar una vez.
+Fase de Resolución: los ataques anunciados se ejecutan en el orden en que fueron anunciados. Un Vek muerto antes de su turno no ataca.
+Emergencia: aparece el nuevo Vek en la casilla marcada. Si una unidad ocupa esa casilla, bloquea la emergencia y recibe 1 de daño.
+
+Deshacer movimiento: durante la Fase del Jugador, una vez por turno, el jugador puede deshacer el movimiento de un Mech que todavía no atacó. El Mech vuelve a su posición anterior, se revierten todos los efectos de ese movimiento (por ejemplo, la contaminación por haber terminado sobre Ácido) y puede volver a moverse.
 Al terminar la partida, el sistema muestra el resultado, la cantidad de Vek eliminados y la Red Eléctrica final.
 */
  //Todas las condiciones de derrota pueden pasar en fase de resolucion
@@ -46,21 +53,28 @@ Al terminar la partida, el sistema muestra el resultado, la cantidad de Vek elim
         Vek vek1 = new Saltador(); // 2 de danio
         Vek vek2 = new Saltador(); // 2 de danio
         Vek vek3 = new Saltador(); // 2 de danio
+
         List<Mech> mechs = List.of(mech1, mech2, mech3);
+
         Casilla casillaMech1 = Casilla.crearEn(0,0);
         Casilla casillaMech2 = Casilla.crearEn(1,0);
         Casilla casillaMech3 = Casilla.crearEn(2,0);
+
         Casilla casillaVek1 =  Casilla.crearEn(0,1);
         Casilla casillaVek2 =  Casilla.crearEn(1,1);
         Casilla casillaVek3 =  Casilla.crearEn(2,1);
+
         casillaMech1.recibirPieza(mech1);
         casillaMech2.recibirPieza(mech2);
         casillaMech3.recibirPieza(mech3);
+
         casillaVek1.recibirPieza(vek1);
         casillaVek2.recibirPieza(vek2);
         casillaVek3.recibirPieza(vek3);
+
         Tablero tablero = new Tablero(List.of(casillaMech1,casillaMech2,casillaMech3,casillaVek1,casillaVek2,casillaVek3));
         Partida partida = new Partida(tablero, new RedElectrica(), mechs);
+
         //En dos Turnos (8 fases), los saltadores habran hecho, 4 de danio. los mechs estaran muertos
         for (int i = 0; i < 8; i++) {
             partida.avanzarFase();

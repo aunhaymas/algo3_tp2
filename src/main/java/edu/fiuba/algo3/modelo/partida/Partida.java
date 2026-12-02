@@ -42,6 +42,7 @@ public class Partida {
         this.faseActual= this.faseActual.avanzarFase(this);
     }
 
+    //fase vek
     public void anunciarAtaquesVek(){
         this.emergenciaTurnos.get(0).solicitarEmergenciaEn(tablero);
         this.jugadorVek.anunciarAtaques(this.tablero);
@@ -89,8 +90,8 @@ public class Partida {
         SeleccionadorDeMechs seleccionadorDeMechs = new SeleccionadorDeMechs();
         this.tablero.serSeleccionadorPor(coordenada,seleccionadorDeMechs);
         this.mechSeleccionado = seleccionadorDeMechs.obtenerMechSeleccionado();
-        this.coordenadaSeleccionada = coordenada;
 
+        this.coordenadaSeleccionada = coordenada;
     }
 
     public void moverMechSeleccionado(Coordenada destino) {
@@ -99,4 +100,5 @@ public class Partida {
         this.mechSeleccionado.moverseA(tablero.crearTrayectoria(coordenadaSeleccionada,destino));
         * */
     }
+
 }

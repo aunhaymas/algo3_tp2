@@ -13,6 +13,7 @@ import java.util.List;
 
 public class GeneradorDeOpcionesVek {
     private final BuscaTrayectorias buscaTrayectorias;
+
     public GeneradorDeOpcionesVek(BuscaTrayectorias buscador) {
         buscaTrayectorias=buscador;
     }
@@ -21,9 +22,11 @@ public class GeneradorDeOpcionesVek {
 
         List<Trayectoria> trayectorias =
                 buscaTrayectorias.trayectoriasDesde(origen.getCoordenada(), vek, tablero);
+
         trayectorias.add(new Trayectoria(List.of(origen)));
 
         List<Opcion> opciones = generarOpcionesDeAtaque(vek, tablero, trayectorias);
+
         generarOpcionAcercamiento(tablero,trayectorias,opciones);
         return opciones;
     }

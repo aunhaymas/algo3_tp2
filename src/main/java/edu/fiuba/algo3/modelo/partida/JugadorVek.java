@@ -22,12 +22,13 @@ public class JugadorVek {
     public void anunciarAtaques(Tablero tablero) {
         this.ataquesAnunciados.clear();
         this.veksActuales.clear();
+
         Seleccionador seleccionador = new SeleccionadorDeVeks(this.veksActuales);
         tablero.serSeleccionadorPor(seleccionador); //selecciono veks
+
         for (Vek vek : veksActuales) {
             List<Opcion> opciones = this.generador.generarOpcionesPara(vek, tablero);
-            Decision decision = vek.tomarDecision(opciones);
-            AnuncioDeAtaque anuncio = decision.ejecutar(); //se ejecuta la opcion, se mueve y anuncia ataque
+            AnuncioDeAtaque anuncio  = vek.tomarDecision(opciones);
             this.ataquesAnunciados.add(anuncio);
         }
 

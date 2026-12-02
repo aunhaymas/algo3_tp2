@@ -56,7 +56,6 @@ public class SeleccionadorAcercamientoAEdificioVek implements Seleccionador {
                 mejorDestino = destinoCandidato;
             }
         }
-
         opciones.add(new OpcionAcercarseAEdificio(mejor));
     }
 }
