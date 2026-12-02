@@ -20,8 +20,6 @@ public class Partida extends Observable {
     private List<SolicitudEmergencia> emergenciaTurnos;
     private boolean esGameOver;
     private boolean sePerdio;
-    private Mech mechSeleccionado = null;
-    Coordenada coordenadaSeleccionada = null;
 
 
     public Partida(Tablero tablero) {
@@ -107,5 +105,9 @@ public class Partida extends Observable {
 
     public void deshacerMovimiento() {
         this.faseActual.deshacer(this);
+    }
+
+    public void terminarTurno(){
+        this.faseActual = faseActual.terminarTurno();
     }
 }

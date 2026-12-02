@@ -11,7 +11,7 @@ public interface FaseTurno {
     default void moverMech(Tablero tablero, Coordenada destino) {}
     default void atacar(Tablero tablero, Coordenada destino) {}
     default void deshacer(Partida p) {}
-    default FaseTurno terminarTurno(Partida p) {
+    default FaseTurno terminarTurno() {
         return this;
     }
 }

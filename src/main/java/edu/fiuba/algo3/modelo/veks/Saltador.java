@@ -6,7 +6,7 @@ import edu.fiuba.algo3.modelo.ataques.AtaqueMordida;
 public class Saltador extends Vek {
     public Saltador(){
         super(2,3);
-        this.ataque = new AtaqueMordida();
+        this.ataque = new AtaqueMordida();//2 de danio
     }
     
     @Override
