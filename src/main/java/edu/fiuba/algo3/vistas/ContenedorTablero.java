@@ -34,32 +34,32 @@ import javafx.stage.Stage;
 public class ContenedorTablero extends VBox {
 
     private Canvas canvasTablero;
+    private PanelBotones panelBotones;
     private Partida partida;
     private RedElectrica redElectrica;
     Stage stage;
 
     public ContenedorTablero(Stage stage) {
         super();
-        // this.tablero = tablero;
+
         this.stage = stage;
 
         this.setAlignment(Pos.CENTER);
         this.setPadding(new Insets(25));
 
         this.canvasTablero = new Canvas(540, 540);
-        Button mover = new Button();
-        mover.setText("Avanzar Fase");
-        setPartida2(mover); // Temporalmente recibe el boton.
+        setPartida1(); // Temporalmente recibe el boton.
         partida.notificarTodos();
-        // observable.avanzarPartida(); // Corre la fase vek
+        this.panelBotones = new PanelBotones(stage, partida);
+        partida.avanzarFase(); // Corre la fase vek
         
-        ClickEnCanvasEventHandler clickEnCanvasEventHandler = new ClickEnCanvasEventHandler(canvasTablero, partida);
+        ClickEnCanvasEventHandler clickEnCanvasEventHandler = new ClickEnCanvasEventHandler(canvasTablero, partida, panelBotones);
         canvasTablero.setOnMouseClicked(clickEnCanvasEventHandler);
 
-        this.getChildren().setAll(this.canvasTablero, mover);
+        this.getChildren().setAll(this.canvasTablero, panelBotones);
     }
 
-    public void setPartida1(Button mover) {
+    public void setPartida1() {
         Tablero tablero = this.inicializarTablero(List.of(
                 "AAAASSSS",
                 "AAAASSSS",
@@ -76,9 +76,9 @@ public class ContenedorTablero extends VBox {
         VistaTablero vistaTablero = new VistaTablero(tablero, canvasTablero);
         partida.agregarObserver(vistaTablero);
 
-        // Set the event handler for the "Mover" button
-        MoverMechEventHandler botonEntrarEventHandler = new MoverMechEventHandler(partida, mechs.get(0));
-        mover.setOnAction(botonEntrarEventHandler);
+        // // Set the event handler for the "Mover" button
+        // MoverMechEventHandler botonEntrarEventHandler = new MoverMechEventHandler(partida, mechs.get(0));
+        // mover.setOnAction(botonEntrarEventHandler);
     }
 
     public Tablero inicializarTablero(List<String> lineas) {

@@ -67,6 +67,14 @@ public class Partida extends Observable {
         return this.turnoActual;
     }
 
+    public boolean hayMechEn(Coordenada coordenada) {
+        return this.tablero.hayMechEn(coordenada);
+    }
+
+    public boolean hayMechSeleccionado() {
+        return this.faseActual.hayMechSeleccionado();
+    }
+
     public void resolverEmergencia() {
         tablero.resolverEmergencia();
     }
