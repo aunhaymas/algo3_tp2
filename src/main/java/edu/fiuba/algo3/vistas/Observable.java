@@ -54,10 +54,7 @@ public class Observable {
         ));
         VistaTablero vistaTablero = new VistaTablero(tablero, canvasTablero);
         this.agregarObserver(vistaTablero);
-        for (Casilla casilla: tablero.iterarCasillas()) {
-            VistaCasilla vistaCasilla = new VistaCasilla(casilla, canvasTablero);
-            this.agregarObserver(vistaCasilla);
-        }
+        this.notificarTodos();
     }
 
     public Tablero obtenerTablero() {
@@ -68,8 +65,8 @@ public class Observable {
         Mech mech1 = new MechDeCombate();
         Coordenada coordenada1 = new Coordenada(3, 4);
         this.colocarMech(mech1, coordenada1);
-        VistaPieza vistaPieza = new VistaPieza(mech1, coordenada1, canvasTablero);
-        this.agregarObserver(vistaPieza);
+        // VistaPieza vistaPieza = new VistaPieza(mech1, coordenada1, canvasTablero);
+        // this.agregarObserver(vistaPieza);
 
         // Set the event handler for the "Mover" button
         // MoverMechEventHandler botonEntrarEventHandler = new MoverMechEventHandler(this, mech1);
@@ -80,24 +77,29 @@ public class Observable {
         // tablero.colocarPieza(mech2, new Coordenada(5, 4));
         // Mech mech3 = new MechDeArtilleria();
         // tablero.colocarPieza(mech3, new Coordenada(7, 3));
+        this.notificarTodos();
     }
 
     public void setPartida() {
         this.partida = new Partida(this.tablero, new RedElectrica(), this.mechs);
+        this.notificarTodos();
     }
 
     public void avanzarPartida() {
         this.partida.avanzarFase();
+        this.notificarTodos();
     }
 
     public void seleccionarMechEn(Coordenada coordenada) {
         partida.seleccionarMechEn(coordenada);
         System.out.println("Mech seleccionado en coordenada: " + coordenada.getX() + ", " + coordenada.getY());
+        this.notificarTodos();
     }
 
     public void colocarMech(Mech mech, Coordenada coordenada) {
         this.tablero.colocarPieza(mech, coordenada);
         this.mechs.add(mech);
+        this.notificarTodos();
     }
 
     public Coordenada obtenerCoordenada(Pieza pieza) {

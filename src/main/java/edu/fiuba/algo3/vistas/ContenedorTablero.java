@@ -44,7 +44,6 @@ public class ContenedorTablero extends VBox {
         observable.setMechs(canvasTablero, mover);
         observable.setPartida();
         observable.avanzarPartida(); // Corre la fase vek
-        observable.notificarTodos();
         
         ClickEnCanvasEventHandler clickEnCanvasEventHandler = new ClickEnCanvasEventHandler(canvasTablero, observable);
         canvasTablero.setOnMouseClicked(clickEnCanvasEventHandler);

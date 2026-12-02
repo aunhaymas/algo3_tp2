@@ -2,7 +2,6 @@ package edu.fiuba.algo3.vistas.eventos;
 
 import edu.fiuba.algo3.modelo.Coordenada;
 import edu.fiuba.algo3.vistas.Observable;
-import edu.fiuba.algo3.vistas.VistaPieza;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.canvas.Canvas;

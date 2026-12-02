@@ -14,26 +14,24 @@ import javafx.scene.control.Button;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
-public class VistaPieza implements Observer {
+public class VistaPieza {
     Pieza pieza;
-    Coordenada coordenada;
     Canvas canvas;
     boolean seleccionado;
-    public VistaPieza(Pieza pieza, Coordenada coordenada, Canvas canvas) {
+    public VistaPieza(Pieza pieza, Canvas canvas) {
         this.pieza = pieza;
-        this.coordenada = coordenada;
         this.canvas = canvas;
     }
 
-    public void dibujar() {
+    public void dibujar(Coordenada coordenada) {
         GraphicsContext gc = canvas.getGraphicsContext2D();
         if (pieza instanceof PiezaEdificio) {
             gc.setFill(Color.BLACK);
-            gc.fillRect(getCoordenadaX(),getCoordenadaY(), 30, 30);
+            gc.fillRect(getCoordenadaX(coordenada),getCoordenadaY(coordenada), 30, 30);
         }
         else if (pieza instanceof Mech) {
             gc.setFill(Color.RED);
-            gc.fillOval(getCoordenadaX(),getCoordenadaY(), 30, 30);
+            gc.fillOval(getCoordenadaX(coordenada),getCoordenadaY(coordenada), 30, 30);
             // if (seleccionado) {
             //     gc.setStroke(Color.ORANGE);
             //     gc.setLineWidth(5);
@@ -42,21 +40,15 @@ public class VistaPieza implements Observer {
         }
         else if (pieza instanceof Vek) {
             gc.setFill(Color.LIMEGREEN);
-            gc.fillOval(getCoordenadaX(),getCoordenadaY(), 30, 30);
+            gc.fillOval(getCoordenadaX(coordenada),getCoordenadaY(coordenada), 30, 30);
         }
     }
 
-    public int getCoordenadaX() {
+    public int getCoordenadaX(Coordenada coordenada) {
         return (coordenada.getX())*60 + 15;
     }
 
-    public int getCoordenadaY() {
+    public int getCoordenadaY(Coordenada coordenada) {
         return (coordenada.getY())*60 + 15;
-    }
-
-    @Override 
-    public void update(Observable observable) {
-        coordenada = observable.obtenerCoordenada(pieza);
-        dibujar();
     }
 }
