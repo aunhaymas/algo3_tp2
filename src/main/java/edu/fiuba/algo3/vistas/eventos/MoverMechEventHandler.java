@@ -4,11 +4,12 @@ import java.util.List;
 
 import edu.fiuba.algo3.modelo.Casilla;
 import edu.fiuba.algo3.modelo.Coordenada;
+import edu.fiuba.algo3.modelo.Observable;
 import edu.fiuba.algo3.modelo.Trayectoria;
 import edu.fiuba.algo3.modelo.empujes.Norte;
 import edu.fiuba.algo3.modelo.mechs.Mech;
+import edu.fiuba.algo3.modelo.partida.Partida;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
-import edu.fiuba.algo3.vistas.Observable;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.input.MouseEvent;
@@ -16,13 +17,13 @@ import javafx.scene.input.MouseEvent;
 
 public class MoverMechEventHandler implements EventHandler<ActionEvent> {
 
-    Observable observable;
+    Partida partida;
     Tablero tablero;
     Mech mech;
 
-    public MoverMechEventHandler(Observable observable, Mech mech) {
-        this.observable = observable;
-        this.tablero = observable.obtenerTablero();
+    public MoverMechEventHandler(Partida partida, Mech mech) {
+        this.partida = partida;
+        this.tablero = partida.obtenerTablero();
         this.mech = mech;
     }
 
@@ -36,7 +37,7 @@ public class MoverMechEventHandler implements EventHandler<ActionEvent> {
             List<Casilla> camino = List.of(casilla_origen, casilla_destino);
             Trayectoria trayectoria = new Trayectoria(camino);
             mech.moverseA(trayectoria);
-            observable.notificarTodos();
+            partida.notificarTodos();
         }
     }
 

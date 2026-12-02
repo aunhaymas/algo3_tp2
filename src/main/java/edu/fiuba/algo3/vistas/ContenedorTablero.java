@@ -3,10 +3,13 @@ package edu.fiuba.algo3.vistas;
 import java.util.List;
 
 import edu.fiuba.algo3.modelo.Coordenada;
+import edu.fiuba.algo3.modelo.Observable;
+import edu.fiuba.algo3.modelo.RedElectrica;
 import edu.fiuba.algo3.modelo.mechs.Mech;
 import edu.fiuba.algo3.modelo.mechs.MechDeArtilleria;
 import edu.fiuba.algo3.modelo.mechs.MechDeCanon;
 import edu.fiuba.algo3.modelo.mechs.MechDeCombate;
+import edu.fiuba.algo3.modelo.partida.Partida;
 import edu.fiuba.algo3.modelo.tablero.ParserTablero;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.terrenos.TerrenosFactory;
@@ -25,14 +28,14 @@ import javafx.stage.Stage;
 public class ContenedorTablero extends VBox {
 
     private Canvas canvasTablero;
-    private Observable observable;
+    private Partida partida;
+    private RedElectrica redElectrica;
     Stage stage;
 
     public ContenedorTablero(Stage stage) {
         super();
         // this.tablero = tablero;
         this.stage = stage;
-        this.observable = new Observable();
 
         this.setAlignment(Pos.CENTER);
         this.setPadding(new Insets(25));
@@ -40,18 +43,30 @@ public class ContenedorTablero extends VBox {
         this.canvasTablero = new Canvas(540, 540);
         Button mover = new Button();
         mover.setText("Mover");
-        Tablero tablero = this.inicializarTablero();
-        setMechs(canvasTablero, mover);
-        observable.setPartida();
+        setPartida1(mover); // Temporalmente recibe el boton.
+        partida.notificarTodos();
         // observable.avanzarPartida(); // Corre la fase vek
         
-        ClickEnCanvasEventHandler clickEnCanvasEventHandler = new ClickEnCanvasEventHandler(canvasTablero, observable);
+        ClickEnCanvasEventHandler clickEnCanvasEventHandler = new ClickEnCanvasEventHandler(canvasTablero, partida);
         canvasTablero.setOnMouseClicked(clickEnCanvasEventHandler);
 
         this.getChildren().setAll(this.canvasTablero, mover);
     }
 
-    public Tablero inicializarTablero() {
+    public void setPartida1(Button mover) {
+        Tablero tablero = this.inicializarTablero1();
+        List<Mech> mechs = this.setMechs(tablero);
+        redElectrica = new RedElectrica();
+        partida = new Partida(tablero, redElectrica, mechs);
+        VistaTablero vistaTablero = new VistaTablero(tablero, canvasTablero);
+        partida.agregarObserver(vistaTablero);
+
+        // Set the event handler for the "Mover" button
+        MoverMechEventHandler botonEntrarEventHandler = new MoverMechEventHandler(partida, mechs.get(0));
+        mover.setOnAction(botonEntrarEventHandler);
+    }
+
+    public Tablero inicializarTablero1() {
         ParserTablero parserTablero = new ParserTablero(new TerrenosFactory());
         Tablero tablero = parserTablero.parsear(List.of(
                 "AAAASSSS",
@@ -63,28 +78,15 @@ public class ContenedorTablero extends VBox {
                 "SSESESES",
                 "MMMMMMMM"
         ));
-        VistaTablero vistaTablero = new VistaTablero(tablero, canvasTablero);
-        observable.setTablero(tablero);
-        observable.agregarObserver(vistaTablero);
         return tablero;
     }
 
-    public void setMechs(Canvas canvasTablero, Button mover) {
+    public List<Mech> setMechs(Tablero tablero) {
         Mech mech1 = new MechDeCombate();
         Coordenada coordenada1 = new Coordenada(3, 4);
-        observable.colocarMech(mech1, coordenada1);
-        // VistaPieza vistaPieza = new VistaPieza(mech1, coordenada1, canvasTablero);
-        // this.agregarObserver(vistaPieza);
+        tablero.colocarPieza(mech1, coordenada1);
 
-        // Set the event handler for the "Mover" button
-        MoverMechEventHandler botonEntrarEventHandler = new MoverMechEventHandler(observable, mech1);
-        mover.setOnAction(botonEntrarEventHandler);
-
-        // Mech mech2 = new MechDeCanon();
-        // tablero.colocarPieza(mech2, new Coordenada(5, 4));
-        // Mech mech3 = new MechDeArtilleria();
-        // tablero.colocarPieza(mech3, new Coordenada(7, 3));
-        observable.notificarTodos();
+        return List.of(mech1);
     }
 
 }

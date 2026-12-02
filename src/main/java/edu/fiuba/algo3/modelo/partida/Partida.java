@@ -1,6 +1,7 @@
 package edu.fiuba.algo3.modelo.partida;
 
 import edu.fiuba.algo3.modelo.Coordenada;
+import edu.fiuba.algo3.modelo.Observable;
 import edu.fiuba.algo3.modelo.RedElectrica;
 import edu.fiuba.algo3.modelo.mechs.Mech;
 import edu.fiuba.algo3.modelo.partida.fase.FaseTurno;
@@ -9,7 +10,7 @@ import edu.fiuba.algo3.modelo.tablero.Tablero;
 
 import java.util.List;
 
-public class Partida {
+public class Partida extends Observable {
     private Tablero tablero;
     private List<Mech> mechsVivos;
     private RedElectrica red;
@@ -36,6 +37,10 @@ public class Partida {
     public Partida(Tablero tablero, RedElectrica red, List<Mech> mechs, List<SolicitudEmergencia> emergenciaTurnos) {
         this(tablero,red,mechs);
         this.emergenciaTurnos = emergenciaTurnos;
+    }
+
+    public Tablero obtenerTablero() {
+        return tablero;
     }
 
     public void avanzarFase() {
