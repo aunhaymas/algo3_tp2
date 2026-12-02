@@ -6,13 +6,13 @@ import edu.fiuba.algo3.modelo.unidades.PiezaMontania;
 import edu.fiuba.algo3.modelo.veks.Vek;
 
 public interface Seleccionador {
-    void seleccionarEdificio(PiezaEdificio edificio);
+    default void seleccionarEdificio(PiezaEdificio edificio) {}
 
-    void seleccionarMech(Mech mech);
+    default void seleccionarMech(Mech mech) {}
 
-    void seleccionarVek(Vek vek);
+    default void seleccionarVek(Vek vek) {}
 
-    void seleccionarMontania(PiezaMontania montania);
+    default void seleccionarMontania(PiezaMontania montania) {}
 
-    void seleccionarCasilla(Casilla casilla);
+    default void seleccionarCasilla(Casilla casilla) {}
 }

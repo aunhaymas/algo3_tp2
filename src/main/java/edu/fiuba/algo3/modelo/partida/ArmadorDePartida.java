@@ -1,7 +1,11 @@
 package edu.fiuba.algo3.modelo.partida;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import edu.fiuba.algo3.modelo.RedElectrica;
+import edu.fiuba.algo3.modelo.Seleccionador;
+import edu.fiuba.algo3.modelo.mechs.Mech;
 import edu.fiuba.algo3.modelo.tablero.LectorArchivo;
 import edu.fiuba.algo3.modelo.tablero.ParserTablero;
 import edu.fiuba.algo3.modelo.unidades.ParserUnidades;
@@ -28,13 +32,20 @@ public class ArmadorDePartida {
     }
 
     public Partida armarPartida(Path archivoMapa, Path archivoUnidades) {
-        
-        Tablero tablero = parserMapa.parsear(lector.leerArchivo(archivoMapa));
+        RedElectrica red = new RedElectrica();
+        Tablero tablero = parserMapa.parsear(lector.leerArchivo(archivoMapa),red);
         Map<Coordenada, Pieza> unidades = parserUnidades.parsear(lector.leerArchivo(archivoUnidades));
 
         ubicadorUnidades.ubicar(unidades, tablero);
+        List<Mech> mechs = new ArrayList<>();
+        tablero.serSeleccionadorPor(new Seleccionador() {
+            @Override
+            public void seleccionarMech(Mech mech) {
+                mechs.add(mech);
+            }
+        });
 
-        return new Partida(tablero);
+        return new Partida(tablero, red, mechs);
     }
 
 }

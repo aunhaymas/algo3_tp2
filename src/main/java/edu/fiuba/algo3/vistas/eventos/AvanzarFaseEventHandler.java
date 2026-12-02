@@ -29,7 +29,6 @@ public class AvanzarFaseEventHandler implements EventHandler<ActionEvent> {
     public void handle(ActionEvent e) {
         for (int i = 0; i < 4; i++) {
             partida.avanzarFase();
-            partida.notificarTodos();
         }
     }
 

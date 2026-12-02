@@ -119,16 +119,18 @@ public class ContenedorTablero extends VBox {
     public List<Vek> setVeks(Tablero tablero) {
         Vek vek1 = new Saltador();
         Coordenada coordenada1 = new Coordenada(3, 4);
-        tablero.solicitarEmergenciaEn(coordenada1, vek1);
+        //tablero.solicitarEmergenciaEn(coordenada1, vek1);
 
         Vek vek2 = new Avispon();
         Coordenada coordenada2 = new Coordenada(3, 1);
-        tablero.solicitarEmergenciaEn(coordenada2, vek2);
+        //tablero.solicitarEmergenciaEn(coordenada2, vek2);
 
         Vek vek3 = new Luciernaga();
         Coordenada coordenada3 = new Coordenada(4, 3);
         tablero.solicitarEmergenciaEn(coordenada3, vek3);
         tablero.colocarPieza(new PiezaEdificio(new RedElectrica()),new Coordenada(2,6));
+        tablero.colocarPieza(new PiezaEdificio(new RedElectrica()),new Coordenada(3,6));
+        tablero.colocarPieza(new PiezaEdificio(new RedElectrica()),new Coordenada(0,6));
         return List.of(vek1, vek2, vek3);
     }
 

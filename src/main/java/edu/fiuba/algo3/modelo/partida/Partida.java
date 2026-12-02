@@ -45,11 +45,12 @@ public class Partida extends Observable {
     public void avanzarFase() {
         this.faseActual= this.faseActual.avanzarFase(this);
         limpiarTableroDeUnidadesMuertas();
+        notificarTodos();
     }
 
     //fase vek
     public void anunciarAtaquesVek(){
-        this.emergenciaTurnos.get(0).solicitarEmergenciaEn(tablero);
+        //this.emergenciaTurnos.get(0).solicitarEmergenciaEn(tablero);
         this.jugadorVek.anunciarAtaques(this.tablero);
     }
 
