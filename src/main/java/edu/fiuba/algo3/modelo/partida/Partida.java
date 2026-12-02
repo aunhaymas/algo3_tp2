@@ -20,8 +20,7 @@ public class Partida extends Observable {
     private List<SolicitudEmergencia> emergenciaTurnos;
     private boolean esGameOver;
     private boolean sePerdio;
-    private Mech mechSeleccionado = null;
-    Coordenada coordenadaSeleccionada = null;
+    private int veksEliminados;
 
 
     public Partida(Tablero tablero) {
@@ -45,6 +44,7 @@ public class Partida extends Observable {
 
     public void avanzarFase() {
         this.faseActual= this.faseActual.avanzarFase(this);
+        limpiarTableroDeUnidadesMuertas();
     }
 
     //fase vek
@@ -111,9 +111,27 @@ public class Partida extends Observable {
     }
     public void atacar(Coordenada objetivo){
         this.faseActual.atacar(this.tablero, objetivo);
+        limpiarTableroDeUnidadesMuertas();
     }
 
     public void deshacerMovimiento() {
         this.faseActual.deshacer(this);
+    }
+
+    public void terminarTurno(){
+        this.faseActual = faseActual.terminarTurno();
+    }
+
+    public int cantidadVeksEliminados() {
+        return this.veksEliminados;
+    }
+    private void limpiarTableroDeUnidadesMuertas(){
+        CosechadorDeBajas parca = new CosechadorDeBajas();
+        this.tablero.serSeleccionadorPor(parca);
+        this.veksEliminados += parca.veksEliminados();
+    }
+
+    public int energiaRedActual() {
+        return this.red.integridadActual();
     }
 }

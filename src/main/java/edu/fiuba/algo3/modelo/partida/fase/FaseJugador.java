@@ -29,7 +29,7 @@ public class FaseJugador implements FaseTurno {
         this.coordenadaSeleccionada = destino;
     }
     @Override
-    public FaseTurno terminarTurno(Partida p) {
+    public FaseTurno terminarTurno() {
         return new FaseResolucion();
     }
     @Override

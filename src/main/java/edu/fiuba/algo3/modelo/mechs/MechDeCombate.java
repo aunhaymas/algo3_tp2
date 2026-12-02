@@ -5,6 +5,6 @@ import edu.fiuba.algo3.modelo.ataques.AtaquePunio;
 public class MechDeCombate extends Mech {
     public MechDeCombate() {
         this.vida = 3;
-        this.ataque = new AtaquePunio();
+        this.ataque = new AtaquePunio();//2 de danio
     }
 }
