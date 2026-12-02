@@ -28,8 +28,8 @@ public class FaseJugador implements FaseTurno {
     }
     @Override
     public void seleccionarMech(Mech seleccionado, Coordenada coord) {
-        this.mechSeleccionado = seleccionado;
         this.coordenadaSeleccionada=coord;
+        this.mechSeleccionado = seleccionado;
     }
     @Override
     public void atacar(Tablero tablero, Coordenada destino) {
