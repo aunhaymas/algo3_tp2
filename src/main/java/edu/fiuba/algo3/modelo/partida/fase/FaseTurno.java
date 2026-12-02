@@ -1,7 +1,17 @@
 package edu.fiuba.algo3.modelo.partida.fase;
 
+import edu.fiuba.algo3.modelo.Coordenada;
+import edu.fiuba.algo3.modelo.mechs.Mech;
 import edu.fiuba.algo3.modelo.partida.Partida;
+import edu.fiuba.algo3.modelo.tablero.Tablero;
 
 public interface FaseTurno {
     FaseTurno avanzarFase(Partida p);
+    default void seleccionarMech(Mech seleccionado, Coordenada coord) {}
+    default void moverMech(Tablero tablero, Coordenada destino) {}
+    default void atacar(Tablero tablero, Coordenada destino) {}
+    default void deshacer(Partida p) {}
+    default FaseTurno terminarTurno(Partida p) {
+        return this;
+    }
 }

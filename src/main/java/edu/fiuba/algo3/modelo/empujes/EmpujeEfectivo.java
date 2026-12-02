@@ -12,7 +12,9 @@ public class EmpujeEfectivo implements Empuje{
 
     @Override
     public void empujar(Casilla casilla) {
+
         casilla.empujar(new Direccion(destino));
+
     }
 
     @Override

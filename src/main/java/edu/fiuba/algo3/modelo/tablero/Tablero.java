@@ -39,7 +39,7 @@ public class Tablero {
         return this.casillas.stream()
             .filter(c -> c.getCoordenada().equals(coordenada))
             .findFirst()
-            .orElseThrow(() -> new CoordenadaInvalidaException("La coordenada pedida está fuera de los límites 8x8 del tablero."));
+                .orElseGet(() -> new CasillaNula());
             
     }
 

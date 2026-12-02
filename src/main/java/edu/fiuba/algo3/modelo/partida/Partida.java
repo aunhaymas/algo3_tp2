@@ -89,16 +89,18 @@ public class Partida {
     public void seleccionarMechEn(Coordenada coordenada) {
         SeleccionadorDeMechs seleccionadorDeMechs = new SeleccionadorDeMechs();
         this.tablero.serSeleccionadorPor(coordenada,seleccionadorDeMechs);
-        this.mechSeleccionado = seleccionadorDeMechs.obtenerMechSeleccionado();
-
-        this.coordenadaSeleccionada = coordenada;
+        Mech mechSeleccionado = seleccionadorDeMechs.obtenerMechSeleccionado();
+        this.faseActual.seleccionarMech(mechSeleccionado, coordenada);
     }
 
     public void moverMechSeleccionado(Coordenada destino) {
-        this.tablero.moverPieza(this.coordenadaSeleccionada,destino);
-        /*Podria ser tambien
-        this.mechSeleccionado.moverseA(tablero.crearTrayectoria(coordenadaSeleccionada,destino));
-        * */
+        this.faseActual.moverMech(tablero, destino);
+    }
+    public void atacar(Coordenada objetivo){
+        this.faseActual.atacar(this.tablero, objetivo);
     }
 
+    public void deshacerMovimiento() {
+        this.faseActual.deshacer(this);
+    }
 }

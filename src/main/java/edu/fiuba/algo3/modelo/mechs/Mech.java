@@ -48,10 +48,6 @@ public class Mech extends Unidad {
 		seleccionador.seleccionarMech(this);
 	}
 
-	// @Override
-	// public void recibirAtaque(Ataque ataque) {
-	// }
-
 	public void moverseA(Trayectoria trayectoria) {
 		validarMovimiento(trayectoria);
 		yaSeMovio=true;
