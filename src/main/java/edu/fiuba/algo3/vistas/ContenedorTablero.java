@@ -13,6 +13,7 @@ import edu.fiuba.algo3.modelo.partida.Partida;
 import edu.fiuba.algo3.modelo.tablero.ParserTablero;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.terrenos.TerrenosFactory;
+import edu.fiuba.algo3.modelo.unidades.PiezaEdificio;
 import edu.fiuba.algo3.modelo.veks.Saltador;
 import edu.fiuba.algo3.modelo.veks.Avispon;
 import edu.fiuba.algo3.modelo.veks.Luciernaga;
@@ -127,7 +128,7 @@ public class ContenedorTablero extends VBox {
         Vek vek3 = new Luciernaga();
         Coordenada coordenada3 = new Coordenada(4, 3);
         tablero.solicitarEmergenciaEn(coordenada3, vek3);
-
+        tablero.colocarPieza(new PiezaEdificio(new RedElectrica()),new Coordenada(2,6));
         return List.of(vek1, vek2, vek3);
     }
 
