@@ -40,44 +40,13 @@ public class Observable {
         }
     }
 
-    public void inicializarTablero(Canvas canvasTablero) {
-        ParserTablero parserTablero = new ParserTablero(new TerrenosFactory());
-        this.tablero = parserTablero.parsear(List.of(
-                "AAAASSSS",
-                "AAAASSSS",
-                "AASSSÁSS",
-                "AASSSSSS",
-                "SSESESES",
-                "SSSSSSSS",
-                "SSESESES",
-                "MMMMMMMM"
-        ));
-        VistaTablero vistaTablero = new VistaTablero(tablero, canvasTablero);
-        this.agregarObserver(vistaTablero);
+    public void setTablero(Tablero tablero) {
+        this.tablero = tablero;
         this.notificarTodos();
     }
 
     public Tablero obtenerTablero() {
         return tablero;
-    }
-
-    public void setMechs(Canvas canvasTablero, Button mover) {
-        Mech mech1 = new MechDeCombate();
-        Coordenada coordenada1 = new Coordenada(3, 4);
-        this.colocarMech(mech1, coordenada1);
-        // VistaPieza vistaPieza = new VistaPieza(mech1, coordenada1, canvasTablero);
-        // this.agregarObserver(vistaPieza);
-
-        // Set the event handler for the "Mover" button
-        // MoverMechEventHandler botonEntrarEventHandler = new MoverMechEventHandler(this, mech1);
-        // mover.setOnAction(botonEntrarEventHandler);
-        // this.notificarTodos();
-
-        // Mech mech2 = new MechDeCanon();
-        // tablero.colocarPieza(mech2, new Coordenada(5, 4));
-        // Mech mech3 = new MechDeArtilleria();
-        // tablero.colocarPieza(mech3, new Coordenada(7, 3));
-        this.notificarTodos();
     }
 
     public void setPartida() {

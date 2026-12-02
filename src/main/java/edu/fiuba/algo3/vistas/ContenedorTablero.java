@@ -40,15 +40,51 @@ public class ContenedorTablero extends VBox {
         this.canvasTablero = new Canvas(540, 540);
         Button mover = new Button();
         mover.setText("Mover");
-        observable.inicializarTablero(canvasTablero);
-        observable.setMechs(canvasTablero, mover);
+        Tablero tablero = this.inicializarTablero();
+        setMechs(canvasTablero, mover);
         observable.setPartida();
-        observable.avanzarPartida(); // Corre la fase vek
+        // observable.avanzarPartida(); // Corre la fase vek
         
         ClickEnCanvasEventHandler clickEnCanvasEventHandler = new ClickEnCanvasEventHandler(canvasTablero, observable);
         canvasTablero.setOnMouseClicked(clickEnCanvasEventHandler);
 
         this.getChildren().setAll(this.canvasTablero, mover);
+    }
+
+    public Tablero inicializarTablero() {
+        ParserTablero parserTablero = new ParserTablero(new TerrenosFactory());
+        Tablero tablero = parserTablero.parsear(List.of(
+                "AAAASSSS",
+                "AAAASSSS",
+                "AASSSÁSS",
+                "AASSSSSS",
+                "SSESESES",
+                "SSSSSSSS",
+                "SSESESES",
+                "MMMMMMMM"
+        ));
+        VistaTablero vistaTablero = new VistaTablero(tablero, canvasTablero);
+        observable.setTablero(tablero);
+        observable.agregarObserver(vistaTablero);
+        return tablero;
+    }
+
+    public void setMechs(Canvas canvasTablero, Button mover) {
+        Mech mech1 = new MechDeCombate();
+        Coordenada coordenada1 = new Coordenada(3, 4);
+        observable.colocarMech(mech1, coordenada1);
+        // VistaPieza vistaPieza = new VistaPieza(mech1, coordenada1, canvasTablero);
+        // this.agregarObserver(vistaPieza);
+
+        // Set the event handler for the "Mover" button
+        MoverMechEventHandler botonEntrarEventHandler = new MoverMechEventHandler(observable, mech1);
+        mover.setOnAction(botonEntrarEventHandler);
+
+        // Mech mech2 = new MechDeCanon();
+        // tablero.colocarPieza(mech2, new Coordenada(5, 4));
+        // Mech mech3 = new MechDeArtilleria();
+        // tablero.colocarPieza(mech3, new Coordenada(7, 3));
+        observable.notificarTodos();
     }
 
 }
