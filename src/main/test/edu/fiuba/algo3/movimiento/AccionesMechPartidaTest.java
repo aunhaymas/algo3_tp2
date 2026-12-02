@@ -185,4 +185,38 @@ public class AccionesMechPartidaTest {
         assertEquals(1, partida.cantidadVeksEliminados());
         assertTrue(casillaVek.estaLibre());
     }
+
+
+    @Test
+    void enFinDePartidaSeConsultanBajasVeksYRedElectrica() {
+        RedElectrica red = new RedElectrica(); // inicia en 5
+        Mech mech = new MechDeCombate(); // 2 de danio
+        Casilla origenMech = Casilla.crearEn(0, 0);
+        Casilla casillaVek = Casilla.crearEn(0, 1);
+        Vek vek = new Saltador(); // 2 de vida
+
+        origenMech.recibirPieza(mech);
+        casillaVek.recibirPieza(vek);
+
+        Tablero tablero = new Tablero(List.of(origenMech, casillaVek));
+        Partida partida = new Partida(tablero, red, List.of(mech));
+
+        // Turno 1: el Mech mata al Vek
+        partida.avanzarFase(); // FaseJugador
+        partida.seleccionarMechEn(new Coordenada(0, 0));
+        partida.atacar(new Coordenada(0, 1));
+
+        partida.terminarTurno(); // FaseResolucion
+        // 5 turnos son 20 fases. ya pasaron 2
+        for (int i = 0; i < 18; i++) { // en 18 fases se cumplen los 5 turnos
+            partida.avanzarFase();
+        }
+
+        assertTrue(partida.esGameOver());
+        assertFalse(partida.sePerdio());
+        assertEquals(1, partida.cantidadVeksEliminados());
+        assertEquals(5, partida.energiaRedActual());
+    }
+
+
 }

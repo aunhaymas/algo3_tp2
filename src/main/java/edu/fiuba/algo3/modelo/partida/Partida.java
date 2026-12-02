@@ -123,4 +123,7 @@ public class Partida extends Observable {
         this.veksEliminados += parca.veksEliminados();
     }
 
+    public int energiaRedActual() {
+        return this.red.integridadActual();
+    }
 }
