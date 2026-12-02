@@ -28,7 +28,6 @@ public class JugadorVek {
 
         for (Vek vek : veksActuales) {
             List<Opcion> opciones = this.generador.generarOpcionesPara(vek, tablero);
-            //TODO resolver demeter
             AnuncioDeAtaque anuncio  = vek.tomarDecision(opciones);
             this.ataquesAnunciados.add(anuncio);
         }
