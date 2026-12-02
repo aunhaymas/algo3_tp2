@@ -8,10 +8,10 @@ import edu.fiuba.algo3.modelo.veks.Vek;
 import java.util.List;
 
 public class EvaluadorVek implements Evaluador{
-    private Decision decisionTomada;
     private OpcionAtaqueEdificio ataqueEdificio;
     private OpcionAtaqueMech ataqueMech;
     private OpcionAcercarseAEdificio acercarseAEdificio;
+
 
     @Override
     public Decision tomarDecision(List<Opcion> opciones, Vek vek) {
@@ -39,6 +39,8 @@ public class EvaluadorVek implements Evaluador{
     public void evaluarOpcionAcercarseEdificio(OpcionAcercarseAEdificio opcion) {
         acercarseAEdificio = opcion;
     }
+
+
 
 
 }

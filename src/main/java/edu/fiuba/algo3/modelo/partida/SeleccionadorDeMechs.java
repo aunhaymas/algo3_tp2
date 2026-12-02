@@ -33,6 +33,9 @@ public class SeleccionadorDeMechs implements Seleccionador {
     public void seleccionarCasilla(Casilla casilla) {
 
     }
+
+
+
     public Mech obtenerMechSeleccionado() {
         return this.mechSeleccionado;
     }
