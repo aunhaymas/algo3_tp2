@@ -105,4 +105,7 @@ public class Partida extends Observable {
         this.faseActual.atacar(this.tablero, objetivo);
     }
 
+    public void deshacerMovimiento() {
+        this.faseActual.deshacer(this);
+    }
 }
