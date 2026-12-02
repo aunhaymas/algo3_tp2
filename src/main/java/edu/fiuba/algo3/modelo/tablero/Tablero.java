@@ -135,4 +135,11 @@ public class Tablero {
             casilla.resolverEmergencia();
         }
     }
+
+    public boolean hayMechEn(Coordenada coordenada) {
+        Casilla casilla = this.obtenerCasilla(coordenada);
+        if (casilla.estaLibre() || casilla.esEmergencia()) return false;
+        Pieza pieza = casilla.obtenerPieza();
+        return pieza instanceof Mech;
+    }
 }

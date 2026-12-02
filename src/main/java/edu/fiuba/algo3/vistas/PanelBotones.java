@@ -1,0 +1,57 @@
+package edu.fiuba.algo3.vistas;
+
+import edu.fiuba.algo3.modelo.Coordenada;
+import edu.fiuba.algo3.modelo.partida.Partida;
+import edu.fiuba.algo3.vistas.eventos.DeshacerMovimientoEventHandler;
+import edu.fiuba.algo3.vistas.eventos.MoverMechEventHandler;
+import javafx.scene.control.Button;
+import javafx.scene.layout.HBox;
+import javafx.stage.Stage;
+import javafx.geometry.Pos;
+
+public class PanelBotones extends HBox {
+    Button mover;
+    Button atacar;
+    Button deshacer;
+    Stage stage;
+    Partida partida;
+
+    public PanelBotones(Stage stage, Partida partida) {
+        super();
+        this.stage = stage;
+        this.partida = partida;
+        this.setSpacing(10);
+        this.setAlignment(Pos.CENTER);
+    
+        mover = new Button("Mover");
+        mover.setDisable(true);
+        atacar = new Button("Atacar");
+        atacar.setDisable(true);
+        deshacer = new Button("Deshacer");
+        deshacer.setDisable(true);
+
+        this.getChildren().addAll(mover, atacar, deshacer);
+    }
+
+    public void habilitarBotonMover(Coordenada coordenada) {
+        System.out.println("Habilitando boton mover a coordenada: " + coordenada);
+        mover.setDisable(false);
+        MoverMechEventHandler moverMechEventHandler = new MoverMechEventHandler(partida,coordenada,this);
+        mover.setOnAction(moverMechEventHandler);
+    }
+
+    public void habilitarDeshacer() {
+        deshacer.setDisable(false);
+        DeshacerMovimientoEventHandler deshacerMovimientoEventHandler = new DeshacerMovimientoEventHandler(partida);
+        deshacer.setOnAction(deshacerMovimientoEventHandler);
+    }
+
+    public void deshabilitarBotonMover() {
+        mover.setDisable(true);
+    }
+
+    public void deshabilitarBotonDeshacer() {
+        deshacer.setDisable(true);
+    }
+    
+}
