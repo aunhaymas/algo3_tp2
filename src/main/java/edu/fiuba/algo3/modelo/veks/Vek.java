@@ -53,7 +53,7 @@ public class Vek extends Unidad {
 		return this.anuncioAtaque;
 	}
 
-	public Decision tomarDecision(List<Opcion> opciones) {
+	public AnuncioDeAtaque tomarDecision(List<Opcion> opciones) {
 		// la estrategia evaluador decide que opcion es la mejor
 		return this.evaluadorOpciones.tomarDecision(opciones,this);
 	}

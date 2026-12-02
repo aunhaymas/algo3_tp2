@@ -17,3 +17,4 @@ public class EmergenciaTurno implements SolicitudEmergencia{
         tablero.solicitarEmergenciaEn(this.objetivo,this.vek);
     }
 }
+

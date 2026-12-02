@@ -233,8 +233,7 @@ public class GeneradorDeOpcionesVekTest {
         GeneradorDeOpcionesVek generador = new GeneradorDeOpcionesVek(new BuscadorBfs());
 
         List<Opcion> opciones = generador.generarOpcionesPara(vek, tablero);
-        Decision decision = vek.tomarDecision(opciones);
-        AnuncioDeAtaque anuncio = decision.ejecutar();
+        AnuncioDeAtaque anuncio= vek.tomarDecision(opciones);
         anuncio.ejecutarAtaque(tablero);
 
         assertTrue(opcionFila0.tiene(vek));
@@ -256,9 +255,7 @@ public class GeneradorDeOpcionesVekTest {
         Tablero tablero = new Tablero(List.of(origen, opcionFila0, opcionFila1, casillaEdificio));
         GeneradorDeOpcionesVek generador = new GeneradorDeOpcionesVek(new BuscadorBfs());
         List<Opcion> opciones = generador.generarOpcionesPara(vek, tablero);
-
-        Decision decision = vek.tomarDecision(opciones);
-        AnuncioDeAtaque anuncio = decision.ejecutar();
+        AnuncioDeAtaque anuncio =vek.tomarDecision(opciones);
         anuncio.ejecutarAtaque(tablero);
 
         assertTrue(opcionFila0.tiene(vek));
