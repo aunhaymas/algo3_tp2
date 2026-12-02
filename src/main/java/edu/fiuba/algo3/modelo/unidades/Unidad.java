@@ -3,7 +3,6 @@ package edu.fiuba.algo3.modelo.unidades;
 import edu.fiuba.algo3.modelo.Casilla;
 import edu.fiuba.algo3.modelo.Coordenada;
 import edu.fiuba.algo3.modelo.Trayectoria;
-import edu.fiuba.algo3.modelo.armas.Arma;
 import edu.fiuba.algo3.modelo.ataques.Ataque;
 import edu.fiuba.algo3.modelo.empujes.Empuje;
 import edu.fiuba.algo3.modelo.estadosUnidad.*;
@@ -11,12 +10,12 @@ import edu.fiuba.algo3.modelo.excepciones.CantidadMovimientosInvalidaException;
 import edu.fiuba.algo3.modelo.excepciones.PuntosVidaInvalidoException;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 
-public abstract class Unidad implements Dañable, Pieza,Atacable {
+public abstract class Unidad implements Pieza,Atacable {
 	protected int vida;
 	protected int movimientos;
 	protected EstadoUnidad estadoUnidad;
 	private Casilla casillaActual;
-	protected Arma arma;
+	protected Ataque ataque;
 	protected TipoMovimiento tipoMovimiento;
 
 	public Unidad(int vida, int movimientos) {
@@ -94,11 +93,11 @@ public abstract class Unidad implements Dañable, Pieza,Atacable {
 		atacar(trayectoria);
 	}
 	public void atacar(Trayectoria trayectoria) {
-		arma.recorrer(trayectoria);
+		ataque.recorrer(trayectoria);
 	}
 
 	public void atacar(Atacable objetivo) {
-		arma.atacar(objetivo);
+		objetivo.recibirAtaque(ataque);
 	}
 
 
@@ -120,6 +119,6 @@ public abstract class Unidad implements Dañable, Pieza,Atacable {
 	public boolean puedeAtacarDesde(Tablero tablero, Coordenada origenAtaque, Coordenada destinoAtaque) {;
 		if (origenAtaque.equals(destinoAtaque)) return false;
 		if (!origenAtaque.estaAlineadaCon(destinoAtaque)) return false;
-		return this.arma.puedeAtacar(tablero.crearTrayectoria(origenAtaque,destinoAtaque));
+		return this.ataque.puedeAtacar(tablero.crearTrayectoria(origenAtaque,destinoAtaque));
 	}
 }

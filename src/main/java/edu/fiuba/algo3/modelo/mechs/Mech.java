@@ -1,16 +1,15 @@
 package edu.fiuba.algo3.modelo.mechs;
 
 import edu.fiuba.algo3.modelo.*;
-import edu.fiuba.algo3.modelo.armas.Arma;
-import edu.fiuba.algo3.modelo.armas.ArmaNula;
 import edu.fiuba.algo3.modelo.estadosUnidad.EstadoUnidad;
 import edu.fiuba.algo3.modelo.excepciones.*;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.modelo.ataques.*;
 import edu.fiuba.algo3.modelo.unidades.Atacable;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
 public class Mech extends Unidad {
-    protected Arma arma;
+	protected Ataque ataque;
 	private boolean yaSeMovio=false;
 	private boolean yaAtaco;
 	private boolean yaCanceloMovimiento;
@@ -26,12 +25,12 @@ public class Mech extends Unidad {
 	}
 	public Mech() {
 		super(3,3);
-		arma = new ArmaNula();
+		ataque = new AtaqueNulo();
 	}
 
-	public Mech(int vida, int movimientos, Arma arma) {
+	public Mech(int vida, int movimientos, Ataque ataque) {
 		super(vida, movimientos);
-		this.arma = arma;
+		this.ataque = ataque;
 	}
 
 	@Override
@@ -75,7 +74,7 @@ public class Mech extends Unidad {
 	}
 
 	public void recorrer(Trayectoria trayectoria) {
-		arma.recorrer(trayectoria);
+		ataque.recorrer(trayectoria);
 	}
 
 	public void atacar(Atacable objetivo) {
@@ -86,7 +85,7 @@ public class Mech extends Unidad {
             throw new UnidadSumergidaException("El Mech no puede atacar mientras está en el Agua.");
         }
 		yaAtaco=true;
-		arma.atacar(objetivo);
+		objetivo.recibirAtaque(ataque);
 	}
 
 	public void restaurarMovimiento(Trayectoria regreso) {
