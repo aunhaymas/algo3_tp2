@@ -30,6 +30,7 @@ public class ClickEnCanvasEventHandler implements EventHandler<MouseEvent> {
         if (partida.hayMechEn(coordenadaClick)) {
             partida.seleccionarMechEn(coordenadaClick);
             panelBotones.deshabilitarBotonMover();
+            panelBotones.deshabilitarBotonDeshacer();
             // panelBotones.deshabilitarBotonAtacar();
         } else {
             boolean hayMechSeleccionado = partida.hayMechSeleccionado();
@@ -40,6 +41,7 @@ public class ClickEnCanvasEventHandler implements EventHandler<MouseEvent> {
             } else {
                 partida.seleccionarMechEn(coordenadaClick);
                 panelBotones.deshabilitarBotonMover();
+                panelBotones.deshabilitarBotonDeshacer();
                 // panelBotones.deshabilitarBotonAtacar();
             }
         } 

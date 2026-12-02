@@ -2,6 +2,7 @@ package edu.fiuba.algo3.vistas;
 
 import edu.fiuba.algo3.modelo.Coordenada;
 import edu.fiuba.algo3.modelo.partida.Partida;
+import edu.fiuba.algo3.vistas.eventos.DeshacerMovimientoEventHandler;
 import edu.fiuba.algo3.vistas.eventos.MoverMechEventHandler;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
@@ -35,12 +36,22 @@ public class PanelBotones extends HBox {
     public void habilitarBotonMover(Coordenada coordenada) {
         System.out.println("Habilitando boton mover a coordenada: " + coordenada);
         mover.setDisable(false);
-        MoverMechEventHandler moverMechEventHandler = new MoverMechEventHandler(partida,coordenada);
+        MoverMechEventHandler moverMechEventHandler = new MoverMechEventHandler(partida,coordenada,this);
         mover.setOnAction(moverMechEventHandler);
+    }
+
+    public void habilitarDeshacer() {
+        deshacer.setDisable(false);
+        DeshacerMovimientoEventHandler deshacerMovimientoEventHandler = new DeshacerMovimientoEventHandler(partida);
+        deshacer.setOnAction(deshacerMovimientoEventHandler);
     }
 
     public void deshabilitarBotonMover() {
         mover.setDisable(true);
+    }
+
+    public void deshabilitarBotonDeshacer() {
+        deshacer.setDisable(true);
     }
     
 }
