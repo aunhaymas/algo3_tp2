@@ -50,9 +50,6 @@ public abstract class Unidad implements Pieza,Atacable {
 	public Empuje recibirAtaqueConEmpuje(Ataque ataque) {
 		return ataque.efectuarAtaquePieza(this);
 	};
-
-	// Deberia ser privado, unidad no sabe que tipo de arma la ataco y no puedo aplicar polimorfismo
-	// tampoco puede recibir el efecto del arma, por ejemplo la contaminacion
 	// https://docs.google.com/presentation/d/1lf1sGq9iIxYKDetrzGbqh8L9fd5YhxZXutqcoW9jrlM/edit?slide=id.g52d1aa7109_0_15#slide=id.g52d1aa7109_0_15
 	public void recibirDaño(int puntos) {
 		this.vida -= this.estadoUnidad.calcularDañoRecibido(puntos);
