@@ -38,7 +38,10 @@ public class VistaCasilla {
     }
 
     public Paint getColor() {
-        if (casilla.getTerreno() instanceof Suelo) {
+        if (casilla.esEmergencia()) {
+            return Color.RED;
+        }
+        else if (casilla.getTerreno() instanceof Suelo) {
             return Color.WHEAT;
         }
         else if (casilla.getTerreno() instanceof Agua) {
@@ -63,6 +66,17 @@ public class VistaCasilla {
 
     public int getCoordenadaY() {
         return (coordenada.getY())*60;
+    }
+
+    public void resaltar(Color color) {
+        GraphicsContext gc = canvas.getGraphicsContext2D();
+        gc.setStroke(color);
+        gc.setLineWidth(10);
+        gc.strokeRect(getCoordenadaX(),getCoordenadaY(), 60, 60);
+    }
+
+    public Coordenada obtenerCoordenada() {
+        return this.coordenada;
     }
 
 }
