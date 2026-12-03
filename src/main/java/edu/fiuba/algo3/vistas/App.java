@@ -37,7 +37,7 @@ public class App extends Application {
         );
 
         Partida partida = armador.armarPartida(
-                Path.of("src/main/java/edu/fiuba/algo3/inicializacion/tableroTest.txt"),
+                Path.of("src/main/java/edu/fiuba/algo3/inicializacion/mapa.txt"),
                 Path.of("src/main/java/edu/fiuba/algo3/inicializacion/unidades.txt"),
                 Path.of("src/main/java/edu/fiuba/algo3/inicializacion/emergencias.txt")
         );
