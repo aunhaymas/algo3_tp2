@@ -49,6 +49,11 @@ public class EstadoVacia implements EstadoCasilla{
     }
 
     @Override
+    public EstadoCasilla recibirPieza(Pieza pieza,Casilla casilla) {
+        return new EstadoOcupada(pieza);
+    }
+
+    @Override
     public EstadoCasilla resolverEmergenciaIniciarTurno(){
         return this;
     }

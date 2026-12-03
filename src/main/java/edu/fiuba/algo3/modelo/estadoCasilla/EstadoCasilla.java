@@ -22,6 +22,7 @@ public interface EstadoCasilla {
     void empujarA(Casilla origen, Casilla destino);
 
     EstadoCasilla emergencia(Vek vek);
+    EstadoCasilla recibirPieza(Pieza pieza,Casilla casilla);
 
     EstadoCasilla resolverEmergenciaIniciarTurno();
 
