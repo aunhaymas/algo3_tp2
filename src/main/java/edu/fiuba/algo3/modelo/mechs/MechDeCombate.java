@@ -7,4 +7,8 @@ public class MechDeCombate extends Mech {
         this.vida = 3;
         this.ataque = new AtaquePunio();//2 de danio
     }
+    @Override
+    public String nombre() {
+        return "M.Combate";
+    }
 }

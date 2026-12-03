@@ -7,4 +7,8 @@ public class MechDeCanon extends Mech {
         this.vida = 3;
         this.ataque = new AtaqueCanon();//1 de danio
     }
+    @Override
+    public String nombre() {
+        return "M.Canon";
+    }
 }

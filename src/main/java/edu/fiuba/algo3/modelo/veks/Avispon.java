@@ -25,5 +25,9 @@ public class Avispon extends Vek {
     public void contaminar(){
         //al ser volador el acido no lo contamina
     }
+    @Override
+    public String nombre() {
+        return "Avispon";
+    }
     
 }

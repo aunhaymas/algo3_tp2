@@ -39,6 +39,11 @@ public class Mech extends Unidad {
 	}
 
 	@Override
+	public String nombre() {
+		return "Mech";
+	}
+
+	@Override
 	public void notificarEmpuje(Coordenada direccion) {
 
 	}

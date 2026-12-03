@@ -49,6 +49,9 @@ public class VistaPieza implements Seleccionador {
         GraphicsContext gc = canvas.getGraphicsContext2D();
         gc.setFill(Color.RED);
         gc.fillOval(getX(), getY(), 30, 30);
+        gc.setFill(Color.BLACK);
+        gc.fillText(mech.nombre(), getX() - 12, getY() + 40);
+
     }
 
     @Override
@@ -56,6 +59,8 @@ public class VistaPieza implements Seleccionador {
         GraphicsContext gc = canvas.getGraphicsContext2D();
         gc.setFill(Color.GREEN);
         gc.fillOval(getX(), getY(), 30, 30);
+        gc.setFill(Color.BLACK);
+        gc.fillText(vek.nombre(), getX() - 12, getY() + 40);
     }
 
     @Override

@@ -121,4 +121,6 @@ public abstract class Unidad implements Pieza,Atacable {
 		if (!origenAtaque.estaAlineadaCon(destinoAtaque)) return false;
 		return this.ataque.puedeAtacar(tablero.crearTrayectoria(origenAtaque,destinoAtaque));
 	}
+
+    public abstract String nombre();
 }

@@ -8,6 +8,8 @@ import edu.fiuba.algo3.modelo.excepciones.UnidadYaAtacoException;
 import edu.fiuba.algo3.modelo.excepciones.UnidadYaSeMovioException;
 import edu.fiuba.algo3.modelo.mechs.Mech;
 
+import edu.fiuba.algo3.modelo.mechs.MechDeCanon;
+import edu.fiuba.algo3.modelo.mechs.MechDeCombate;
 import edu.fiuba.algo3.modelo.veks.Saltador;
 import edu.fiuba.algo3.modelo.veks.Vek;
 import org.junit.jupiter.api.Test;
@@ -21,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class CasoDeUsoPunto6Test {
     @Test
     void mechSeMueveUnaSolaVezPorTurno(){
-        Mech mech = new Mech();
+        Mech mech = new MechDeCombate();
         Casilla casillaOrigen = new Casilla(new Coordenada(0,0));
         Casilla casillaDestino = new Casilla(new Coordenada(0,1));
         Casilla casillaAdyacente = new Casilla(new Coordenada(1,1));
@@ -36,7 +38,7 @@ public class CasoDeUsoPunto6Test {
 
     @Test
     void mechAtacaUnaSolaVezPorTurno(){
-        Mech mech = new Mech();
+        Mech mech = new MechDeCanon();
         Casilla objetivo = new Casilla(new Coordenada(0,0));
         mech.atacar(objetivo);
         assertThrows(UnidadYaAtacoException.class, () -> {
