@@ -45,7 +45,7 @@ public class EstadoOcupada implements EstadoCasilla{
 
     @Override
     public void empujarA(Casilla origen, Casilla destino) {
-        destino.recibirEmpuje(origen,this.pieza);
+        this.pieza.serEmpujada(origen, destino);
     }
 
     @Override

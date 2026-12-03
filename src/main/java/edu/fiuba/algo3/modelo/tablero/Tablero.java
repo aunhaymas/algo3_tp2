@@ -38,8 +38,7 @@ public class Tablero {
     public Casilla obtenerCasilla(Coordenada coordenada) {
         return this.casillas.stream()
             .filter(c -> c.getCoordenada().equals(coordenada))
-            .findFirst()
-                .orElseGet(() -> new CasillaNula());
+            .findFirst().orElseGet(CasillaNula::new);
             
     }
 
