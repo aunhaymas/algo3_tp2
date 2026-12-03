@@ -203,10 +203,10 @@ public class AccionesMechPartidaTest {
         partida.atacar(new Coordenada(0, 1));
 
         partida.terminarTurno(); // FaseResolucion
-        // 5 turnos son 20 fases. ya pasaron 2
-        for (int i = 0; i < 18; i++) { // en 18 fases se cumplen los 5 turnos
-            partida.avanzarFase();
-        }
+        partida.terminarTurno();
+        partida.terminarTurno();
+        partida.terminarTurno();
+        partida.terminarTurno();
 
         assertTrue(partida.esGameOver());
         assertFalse(partida.sePerdio());
