@@ -34,7 +34,6 @@ public class VistaCasilla {
         gc.setLineWidth(5);
         gc.strokeRect(getCoordenadaX(), getCoordenadaY(), 60, 60);
 
-        // ¡Listo! Si hay pieza, la dibuja según su tipo; si está libre, no dibuja nada
         this.vistaPieza.dibujarEn(this.casilla);
     }
 

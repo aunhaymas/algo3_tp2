@@ -69,6 +69,6 @@ public class EstadoEmergenciaFallida implements EstadoCasilla {
 
     @Override
     public void serSeleccionadoPor(Seleccionador seleccionador) {
-        // de fase emergencia a fase vek nadie puede seleccionarl
+        pieza.serSeleccionadoPor(seleccionador);
     }
 }
