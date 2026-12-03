@@ -6,6 +6,7 @@ import edu.fiuba.algo3.modelo.partida.Partida;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
+import javafx.scene.paint.Color;
 
 public class PanelEstadoPartida extends HBox implements Observer {
     private final Partida partida;
@@ -19,6 +20,9 @@ public class PanelEstadoPartida extends HBox implements Observer {
 
         this.labelTurno = new Label();
         this.labelRed = new Label();
+
+        labelRed.setTextFill(Color.WHITE);
+        labelTurno.setTextFill(Color.WHITE);
 
         this.getChildren().addAll(labelTurno, labelRed);
 
