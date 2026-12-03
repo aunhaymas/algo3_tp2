@@ -1,5 +1,6 @@
 package edu.fiuba.algo3.vistas;
 
+import edu.fiuba.algo3.controllers.eventos.AtacarEventHandler;
 import edu.fiuba.algo3.modelo.Coordenada;
 import edu.fiuba.algo3.modelo.Observable;
 import edu.fiuba.algo3.modelo.Observer;
@@ -31,6 +32,8 @@ public class PanelBotones extends HBox implements Observer {
         atacar.setDisable(true);
         deshacer = new Button("Deshacer");
         deshacer.setDisable(true);
+        deshacer.setOnAction(new DeshacerMovimientoEventHandler(partida));
+
         this.getChildren().addAll(mover, atacar, deshacer);
         partida.agregarObserver(this);
     }
@@ -42,22 +45,22 @@ public class PanelBotones extends HBox implements Observer {
         mover.setOnAction(moverMechEventHandler);
     }
 
-    public void habilitarDeshacer() {
-        deshacer.setDisable(false);
-        DeshacerMovimientoEventHandler deshacerMovimientoEventHandler = new DeshacerMovimientoEventHandler(partida);
-        deshacer.setOnAction(deshacerMovimientoEventHandler);
-    }
-
     public void deshabilitarBotonMover() {
         mover.setDisable(true);
     }
 
-    public void deshabilitarBotonDeshacer() {
-        deshacer.setDisable(true);
-    }
 
     @Override
     public void update(Observable observable) {
         deshacer.setDisable(!this.partida.puedeDeshacerMovimiento());
+    }
+
+    public void habilitarBotonAtacar(Coordenada coordenada) {
+        atacar.setDisable(false);
+        atacar.setOnAction(new AtacarEventHandler(partida, coordenada, this));
+    }
+
+    public void deshabilitarBotonAtacar() {
+        atacar.setDisable(true);
     }
 }

@@ -23,7 +23,6 @@ public class DeshacerMovimientoEventHandler implements EventHandler<ActionEvent>
     @Override 
     public void handle(ActionEvent e) {
         partida.deshacerMovimiento();
-        partida.notificarTodos();
     }
 
 }

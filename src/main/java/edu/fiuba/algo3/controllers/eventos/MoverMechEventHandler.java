@@ -18,22 +18,16 @@ public class MoverMechEventHandler implements EventHandler<ActionEvent> {
     Partida partida;
     Coordenada coordenada;
     PanelBotones panelBotones;
-    // Tablero tablero;
-    // Mech mech;
 
     public MoverMechEventHandler(Partida partida, Coordenada coordenada, PanelBotones panelBotones) {
         this.partida = partida;
         this.coordenada = coordenada;
         this.panelBotones = panelBotones;
-        // this.tablero = partida.obtenerTablero();
-        // this.mech = mech;
     }
 
     @Override 
     public void handle(ActionEvent e) {
         partida.moverMechSeleccionado(coordenada);
-        panelBotones.habilitarDeshacer();
-        partida.notificarTodos();
     }
 
 }
