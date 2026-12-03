@@ -42,7 +42,7 @@ public class EstadoEmergenciaFallida implements EstadoCasilla {
 
     @Override
     public boolean tienePieza(Pieza pieza) {
-        return false;
+        return this.pieza.equals(pieza);
     }
 
     @Override
