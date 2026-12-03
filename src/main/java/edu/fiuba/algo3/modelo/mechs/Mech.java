@@ -99,6 +99,15 @@ public class Mech extends Unidad {
 		yaAtaco=true;
 	}
 
+	public void atacar(Trayectoria trayectoria){
+
+		if (!this.puedeAtacar()) {
+			throw new UnidadSumergidaException("El Mech no puede atacar mientras está en el Agua.");
+		}
+
+		ataque.recorrer(trayectoria);
+	}
+
 	public void restaurarMovimiento(Trayectoria regreso) {
 		// TDD: refactor a State
 		yaSeMovio=false;
