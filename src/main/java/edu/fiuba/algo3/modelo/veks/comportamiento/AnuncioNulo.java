@@ -13,4 +13,9 @@ public class AnuncioNulo implements AnuncioDeAtaque {
     public void desplazarAtaque(Coordenada cambio) {
 
     }
+
+    @Override
+    public boolean esObjetivo(Coordenada coordenada) {
+        return false;
+    }
 }

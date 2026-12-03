@@ -73,7 +73,7 @@ public class ContenedorTablero extends VBox {
         List<Mech> mechs = this.setMechs(tablero);
         redElectrica = new RedElectrica();
         partida = new Partida(tablero, redElectrica, mechs);
-        VistaTablero vistaTablero = new VistaTablero(tablero, canvasTablero);
+        VistaTablero vistaTablero = new VistaTablero(partida, tablero, canvasTablero);
         partida.agregarObserver(vistaTablero);
 
         // // Set the event handler for the "Mover" button
@@ -108,7 +108,7 @@ public class ContenedorTablero extends VBox {
         List<Vek> veks = this.setVeks(tablero);
         redElectrica = new RedElectrica();
         partida = new Partida(tablero, redElectrica, List.of());
-        VistaTablero vistaTablero = new VistaTablero(tablero, canvasTablero);
+        VistaTablero vistaTablero = new VistaTablero(partida, tablero, canvasTablero);
         partida.agregarObserver(vistaTablero);
 
         // Set the event handler for the "Mover" button

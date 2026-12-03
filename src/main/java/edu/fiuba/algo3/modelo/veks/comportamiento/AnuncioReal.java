@@ -19,4 +19,8 @@ public class AnuncioReal implements AnuncioDeAtaque {
     public void desplazarAtaque(Coordenada cambio){
         this.objetivo = objetivo.trasladar(cambio);
     }
+    @Override 
+    public boolean esObjetivo(Coordenada coordenada) {
+        return this.objetivo.equals(coordenada);
+    }
 }

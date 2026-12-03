@@ -1,6 +1,7 @@
 package edu.fiuba.algo3.modelo.partida;
 
 import edu.fiuba.algo3.modelo.Seleccionador;
+import edu.fiuba.algo3.modelo.Coordenada;
 import edu.fiuba.algo3.modelo.ataques.Ataque;
 import edu.fiuba.algo3.modelo.tablero.BuscadorBfs;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
@@ -40,4 +41,12 @@ public class JugadorVek {
         }
     }
 
+    public boolean esObjetivoDeAlguno(Coordenada coordenada) {
+        for (AnuncioDeAtaque anuncioDeAtaque : this.ataquesAnunciados) {
+            if (anuncioDeAtaque.esObjetivo(coordenada)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

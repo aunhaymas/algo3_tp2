@@ -106,6 +106,14 @@ public class Partida extends Observable {
         this.faseActual.seleccionarMech(mechSeleccionado, coordenada);
     }
 
+    public boolean mechCoordenadaSeleccionada(Coordenada coordenada) {
+        return this.faseActual.mechCoordenadaSeleccionada(coordenada);
+    }
+
+    public boolean coordenadaEsObjetivoDeAlguno(Coordenada coordenada) {
+        return this.jugadorVek.esObjetivoDeAlguno(coordenada);
+    }
+
     public void moverMechSeleccionado(Coordenada destino) {
         this.faseActual.moverMech(tablero, destino);
     }

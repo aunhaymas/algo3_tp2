@@ -22,6 +22,11 @@ public class FaseJugador implements FaseTurno {
         return this.mechSeleccionado != null;
     }
 
+    @Override 
+    public boolean mechCoordenadaSeleccionada(Coordenada coordenada) {
+        return this.coordenadaSeleccionada != null && this.coordenadaSeleccionada.equals(coordenada);
+    }
+
     @Override
     public void moverMech(Tablero tablero, Coordenada destino){
         this.comandoMover = new ComandoMover(mechSeleccionado,tablero.crearTrayectoria(coordenadaSeleccionada,destino));

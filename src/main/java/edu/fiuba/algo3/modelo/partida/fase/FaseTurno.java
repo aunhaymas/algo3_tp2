@@ -8,6 +8,7 @@ import edu.fiuba.algo3.modelo.tablero.Tablero;
 public interface FaseTurno {
     FaseTurno avanzarFase(Partida p);
     default boolean hayMechSeleccionado() { return false; }
+    default boolean mechCoordenadaSeleccionada(Coordenada coordenada) { return false; }
     default void seleccionarMech(Mech seleccionado, Coordenada coord) {}
     default void moverMech(Tablero tablero, Coordenada destino) {}
     default void atacar(Tablero tablero, Coordenada destino) {}
