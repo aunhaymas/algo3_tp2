@@ -2,8 +2,8 @@ package edu.fiuba.algo3.vistas;
 
 import edu.fiuba.algo3.modelo.Coordenada;
 import edu.fiuba.algo3.modelo.partida.Partida;
-import edu.fiuba.algo3.vistas.eventos.DeshacerMovimientoEventHandler;
-import edu.fiuba.algo3.vistas.eventos.MoverMechEventHandler;
+import edu.fiuba.algo3.controllers.eventos.DeshacerMovimientoEventHandler;
+import edu.fiuba.algo3.controllers.eventos.MoverMechEventHandler;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;

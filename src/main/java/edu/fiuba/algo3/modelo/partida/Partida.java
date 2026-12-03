@@ -109,22 +109,27 @@ public class Partida extends Observable {
         this.tablero.serSeleccionadorPor(coordenada,seleccionadorDeMechs);
         Mech mechSeleccionado = seleccionadorDeMechs.obtenerMechSeleccionado();
         this.faseActual.seleccionarMech(mechSeleccionado, coordenada);
+        notificarTodos();
     }
 
     public void moverMechSeleccionado(Coordenada destino) {
         this.faseActual.moverMech(tablero, destino);
+        notificarTodos();
     }
     public void atacar(Coordenada objetivo){
         this.faseActual.atacar(this.tablero, objetivo);
         limpiarTableroDeUnidadesMuertas();
+        notificarTodos();
     }
 
     public void deshacerMovimiento() {
         this.faseActual.deshacer(this);
+        notificarTodos();
     }
 
     public void terminarTurno(){
         this.faseActual = faseActual.terminarTurno();
+        notificarTodos();
     }
 
     public int cantidadVeksEliminados() {

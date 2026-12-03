@@ -1,4 +1,4 @@
-package edu.fiuba.algo3.vistas.eventos;
+package edu.fiuba.algo3.controllers.eventos;
 
 import java.util.List;
 

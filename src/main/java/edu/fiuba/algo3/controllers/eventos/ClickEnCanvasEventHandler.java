@@ -1,4 +1,4 @@
-package edu.fiuba.algo3.vistas.eventos;
+package edu.fiuba.algo3.controllers.eventos;
 
 import edu.fiuba.algo3.modelo.Coordenada;
 import edu.fiuba.algo3.modelo.Observable;
