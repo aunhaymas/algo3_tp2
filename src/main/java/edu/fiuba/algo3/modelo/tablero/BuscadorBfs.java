@@ -43,6 +43,12 @@ public class BuscadorBfs implements BuscaTrayectorias {
 
         return trayectorias;
     }
+
+    @Override
+    public Trayectoria trayectoriaHacia(Coordenada origen, Coordenada destino, Unidad unidad, Tablero contexto) {
+        return null;
+    }
+
     private Trayectoria reconstruirTrayectoria(Casilla origen, Casilla destino, Map<Casilla, Casilla> anteriores) {
         List<Casilla> casillas = new ArrayList<>();
         Casilla actual = destino;

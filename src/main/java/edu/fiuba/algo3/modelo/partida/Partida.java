@@ -108,7 +108,7 @@ public class Partida extends Observable {
         SeleccionadorDeMechs seleccionadorDeMechs = new SeleccionadorDeMechs();
         this.tablero.serSeleccionadorPor(coordenada,seleccionadorDeMechs);
         Mech mechSeleccionado = seleccionadorDeMechs.obtenerMechSeleccionado();
-        this.faseActual.seleccionarMech(mechSeleccionado, coordenada);
+        this.faseActual.seleccionarMech(mechSeleccionado, coordenada,this.tablero);
         notificarTodos();
     }
 
