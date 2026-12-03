@@ -151,4 +151,8 @@ public class Partida extends Observable {
     public int energiaRedActual() {
         return this.red.integridadActual();
     }
+
+    public boolean puedeDeshacerMovimiento() {
+        return this.faseActual.puedeDeshacerMovimiento();
+    }
 }

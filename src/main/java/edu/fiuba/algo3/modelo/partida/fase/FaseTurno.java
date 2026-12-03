@@ -18,4 +18,6 @@ public interface FaseTurno {
     default boolean esperaJugador() {
         return false;
     }
+
+    default boolean puedeDeshacerMovimiento(){return false;}
 }

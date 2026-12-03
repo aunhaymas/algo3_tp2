@@ -8,14 +8,17 @@ import edu.fiuba.algo3.modelo.tablero.BuscadorBfs;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class FaseJugador implements FaseTurno {
     private Coordenada coordenadaSeleccionada;
     private Mech mechSeleccionado;
-    private ComandoMover comandoMover; // para guardar el movimiento y cancelar
     private List<Trayectoria> trayectoriasPosibles = new ArrayList<>();
     private final BuscaTrayectorias buscador = new BuscadorBfs();
+    private final Map<Mech, ComandoMover> movimientosDelTurno = new HashMap<>();
+
 
     @Override
     public FaseTurno avanzarFase(Partida p) {
@@ -34,8 +37,9 @@ public class FaseJugador implements FaseTurno {
                 .filter(t -> t.getCoordenadaDestino().equals(destino))
                 .findFirst()
                 .orElseThrow(() -> new MovimientoInvalidoException("Coordenada destino inalcanzable"));
-        this.comandoMover = new ComandoMover(mechSeleccionado,trayectoriaElegida);
+        ComandoMover comandoMover = new ComandoMover(mechSeleccionado,trayectoriaElegida);
         comandoMover.ejecutar();
+        this.movimientosDelTurno.put(mechSeleccionado, comandoMover);
         this.coordenadaSeleccionada = destino;
         this.trayectoriasPosibles.clear();
     }
@@ -59,10 +63,19 @@ public class FaseJugador implements FaseTurno {
 
     @Override
     public void deshacer(Partida p) {
-        comandoMover.deshacer(); // mech ya lanza exception si se intenta deshacer 2 veces
+        ComandoMover comando = this.movimientosDelTurno.get(this.mechSeleccionado);
+        comando.deshacer(); // mech ya lanza exception si se intenta deshacer 2 veces
     }
     @Override
     public boolean esperaJugador() {
         return true;
     }
+
+    @Override
+    public boolean puedeDeshacerMovimiento() {
+        return this.mechSeleccionado != null
+                && this.movimientosDelTurno.containsKey(this.mechSeleccionado)
+                && this.mechSeleccionado.puedeDeshacerMovimiento();
+    }
+
 }

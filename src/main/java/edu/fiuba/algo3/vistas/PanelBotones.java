@@ -1,6 +1,8 @@
 package edu.fiuba.algo3.vistas;
 
 import edu.fiuba.algo3.modelo.Coordenada;
+import edu.fiuba.algo3.modelo.Observable;
+import edu.fiuba.algo3.modelo.Observer;
 import edu.fiuba.algo3.modelo.partida.Partida;
 import edu.fiuba.algo3.controllers.eventos.DeshacerMovimientoEventHandler;
 import edu.fiuba.algo3.controllers.eventos.MoverMechEventHandler;
@@ -9,7 +11,7 @@ import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import javafx.geometry.Pos;
 
-public class PanelBotones extends HBox {
+public class PanelBotones extends HBox implements Observer {
     Button mover;
     Button atacar;
     Button deshacer;
@@ -29,8 +31,8 @@ public class PanelBotones extends HBox {
         atacar.setDisable(true);
         deshacer = new Button("Deshacer");
         deshacer.setDisable(true);
-
         this.getChildren().addAll(mover, atacar, deshacer);
+        partida.agregarObserver(this);
     }
 
     public void habilitarBotonMover(Coordenada coordenada) {
@@ -53,5 +55,9 @@ public class PanelBotones extends HBox {
     public void deshabilitarBotonDeshacer() {
         deshacer.setDisable(true);
     }
-    
+
+    @Override
+    public void update(Observable observable) {
+        deshacer.setDisable(!this.partida.puedeDeshacerMovimiento());
+    }
 }

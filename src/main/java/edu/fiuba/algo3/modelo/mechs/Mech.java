@@ -104,4 +104,7 @@ public class Mech extends Unidad {
 	public void restaurarEstado(Memento memento){
 		memento.restaurarEstadoEn(this);
 	}
+	public boolean puedeDeshacerMovimiento() {
+		return this.yaSeMovio && !this.yaAtaco && !this.yaCanceloMovimiento;
+	}
 }
