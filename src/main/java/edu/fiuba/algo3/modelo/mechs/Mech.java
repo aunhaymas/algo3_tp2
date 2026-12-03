@@ -80,8 +80,8 @@ public class Mech extends Unidad {
 		if (!this.puedeAtacar()) {
 			throw new UnidadSumergidaException("El Mech no puede atacar mientras está en el Agua.");
 		}
-		yaAtaco=true;
 		tablero.procesarAtaque(this, coordenada);
+		yaAtaco=true;
 	}
 
 	public void recorrer(Trayectoria trayectoria) {
@@ -95,8 +95,8 @@ public class Mech extends Unidad {
 		if (!this.puedeAtacar()) {
             throw new UnidadSumergidaException("El Mech no puede atacar mientras está en el Agua.");
         }
-		yaAtaco=true;
 		objetivo.recibirAtaque(ataque);
+		yaAtaco=true;
 	}
 
 	public void restaurarMovimiento(Trayectoria regreso) {
