@@ -43,6 +43,7 @@ public class Partida extends Observable {
     }
 
     public void avanzarFase() {
+        if (esGameOver) return;
         this.faseActual= this.faseActual.avanzarFase(this);
         limpiarTableroDeUnidadesMuertas();
         notificarTodos();
@@ -50,7 +51,9 @@ public class Partida extends Observable {
 
     //fase vek
     public void anunciarAtaquesVek(){
-        //this.emergenciaTurnos.get(0).solicitarEmergenciaEn(tablero);
+        if (this.turnoActual - 1 < this.emergenciaTurnos.size()) {
+            this.emergenciaTurnos.get(this.turnoActual - 1).solicitarEmergenciaEn(this.tablero);
+        }
         this.jugadorVek.anunciarAtaques(this.tablero);
     }
 
@@ -73,6 +76,7 @@ public class Partida extends Observable {
     }
 
     public boolean hayMechSeleccionado() {
+
         return this.faseActual.hayMechSeleccionado();
     }
 

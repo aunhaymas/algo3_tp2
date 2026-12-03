@@ -24,4 +24,17 @@ public class UnidadesFactory {
                 throw new IllegalArgumentException("Tipo de unidad desconocido: " + nombre);
         }
     }
+    // esto es para poder meterlo en Emergencia, porque espera un vek y no una pieza
+    public Vek crearVekEmergencia(String nombre){
+        switch (nombre){
+            case "Saltador":
+                return new Saltador();
+            case "Luciérnaga":
+                return new Luciernaga();
+            case "Avispón":
+                return new Avispon();
+            default:
+                throw new IllegalArgumentException("Tipo de unidad desconocido(Solo se permiten veks): " + nombre);
+        }
+    }
 }
