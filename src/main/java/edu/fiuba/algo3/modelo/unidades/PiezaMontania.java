@@ -42,4 +42,6 @@ public class PiezaMontania implements Pieza{
     public void serSeleccionadoPor(Seleccionador seleccionador) {
         seleccionador.seleccionarMontania(this);
     }
+    @Override
+    public void serEmpujada(Casilla origen, Casilla destino) {}
 }

@@ -13,4 +13,9 @@ public class Saltador extends Vek {
     public void atacar(Atacable objetivo) {
         objetivo.recibirAtaque(ataque);
     }
+
+    @Override
+    public String nombre() {
+        return "Saltador";
+    }
 }

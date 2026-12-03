@@ -116,7 +116,7 @@ public class Casilla implements Atacable,Seleccionable{
             coordenada.throwPosicionOcupada();
         }
         pieza.entrarEn(this);
-        this.estado = new EstadoOcupada(pieza);
+        this.estado = this.estado.recibirPieza(pieza,this);
     }
 
     public Pieza removerPieza() {
@@ -130,6 +130,7 @@ public class Casilla implements Atacable,Seleccionable{
     public void recibirAtaque(Ataque ataque) {
 
         Empuje empuje = this.estado.recibirAtaque(ataque);
+
         empuje.empujar(this);
     }
 

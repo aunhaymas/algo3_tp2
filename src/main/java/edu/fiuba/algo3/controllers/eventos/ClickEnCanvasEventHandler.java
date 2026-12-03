@@ -1,4 +1,4 @@
-package edu.fiuba.algo3.vistas.eventos;
+package edu.fiuba.algo3.controllers.eventos;
 
 import edu.fiuba.algo3.modelo.Coordenada;
 import edu.fiuba.algo3.modelo.Observable;
@@ -30,22 +30,18 @@ public class ClickEnCanvasEventHandler implements EventHandler<MouseEvent> {
         if (partida.hayMechEn(coordenadaClick)) {
             partida.seleccionarMechEn(coordenadaClick);
             panelBotones.deshabilitarBotonMover();
-            panelBotones.deshabilitarBotonDeshacer();
-            // panelBotones.deshabilitarBotonAtacar();
+            panelBotones.deshabilitarBotonAtacar();
         } else {
             boolean hayMechSeleccionado = partida.hayMechSeleccionado();
             System.out.println("Click en coordenada: " + coordenadaClick + ", hay mech seleccionado: " + hayMechSeleccionado);
             if (hayMechSeleccionado) {
                 panelBotones.habilitarBotonMover(coordenadaClick);
-                // panelBotones.habilitarBotonAtacar(coordenadaClick);
+                panelBotones.habilitarBotonAtacar(coordenadaClick);
             } else {
                 partida.seleccionarMechEn(coordenadaClick);
-                panelBotones.deshabilitarBotonMover();
-                panelBotones.deshabilitarBotonDeshacer();
-                // panelBotones.deshabilitarBotonAtacar();
+                panelBotones.deshabilitarBotonAtacar();
             }
-        } 
-        partida.notificarTodos();
+        }
     }
 
     private Coordenada obtenerCoordenadaClick(double x, double y) {

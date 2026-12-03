@@ -1,4 +1,4 @@
-package edu.fiuba.algo3.vistas.eventos;
+package edu.fiuba.algo3.controllers.eventos;
 
 import java.util.List;
 
@@ -29,7 +29,6 @@ public class AvanzarFaseEventHandler implements EventHandler<ActionEvent> {
     public void handle(ActionEvent e) {
         for (int i = 0; i < 4; i++) {
             partida.avanzarFase();
-            partida.notificarTodos();
         }
     }
 

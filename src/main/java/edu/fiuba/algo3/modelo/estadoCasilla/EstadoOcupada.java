@@ -5,6 +5,7 @@ import edu.fiuba.algo3.modelo.ataques.Ataque;
 import edu.fiuba.algo3.modelo.ataques.DanioColision;
 import edu.fiuba.algo3.modelo.empujes.Empuje;
 import edu.fiuba.algo3.modelo.empujes.EmpujeNulo;
+import edu.fiuba.algo3.modelo.excepciones.PosicionOcupadaException;
 import edu.fiuba.algo3.modelo.unidades.Pieza;
 import edu.fiuba.algo3.modelo.veks.Vek;
 
@@ -44,12 +45,18 @@ public class EstadoOcupada implements EstadoCasilla{
 
     @Override
     public void empujarA(Casilla origen, Casilla destino) {
-        destino.recibirEmpuje(origen,this.pieza);
+        this.pieza.serEmpujada(origen, destino);
     }
 
     @Override
     public EstadoCasilla emergencia(Vek vek){
         return new EstadoEmergenciaFallida(this.pieza);
+    }
+
+    @Override
+    public EstadoCasilla recibirPieza(Pieza pieza, Casilla casilla) {
+        Coordenada coord = casilla.getCoordenada();
+        throw new PosicionOcupadaException(coord.getX(),coord.getY());
     }
 
     @Override

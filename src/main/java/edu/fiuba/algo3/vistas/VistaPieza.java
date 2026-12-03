@@ -2,11 +2,13 @@ package edu.fiuba.algo3.vistas;
 
 import edu.fiuba.algo3.modelo.Casilla;
 import edu.fiuba.algo3.modelo.Coordenada;
+import edu.fiuba.algo3.modelo.Seleccionador;
 import edu.fiuba.algo3.modelo.mechs.Mech;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.terrenos.Edificio;
 import edu.fiuba.algo3.modelo.unidades.Pieza;
 import edu.fiuba.algo3.modelo.unidades.PiezaEdificio;
+import edu.fiuba.algo3.modelo.unidades.PiezaMontania;
 import edu.fiuba.algo3.modelo.veks.Vek;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -14,41 +16,58 @@ import javafx.scene.control.Button;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
-public class VistaPieza {
-    Pieza pieza;
-    Canvas canvas;
-    boolean seleccionado;
-    public VistaPieza(Pieza pieza, Canvas canvas) {
-        this.pieza = pieza;
+
+public class VistaPieza implements Seleccionador {
+    private final Canvas canvas;
+    private Coordenada coordenadaActual;
+
+    public VistaPieza(Canvas canvas) {
         this.canvas = canvas;
     }
 
-    public void dibujar(Coordenada coordenada) {
+    public void dibujarEn(Casilla casilla) {
+        this.coordenadaActual = casilla.getCoordenada();
+        casilla.serSeleccionadoPor(this);
+    }
+
+    @Override
+    public void seleccionarEdificio(PiezaEdificio edificio) {
         GraphicsContext gc = canvas.getGraphicsContext2D();
-        if (pieza instanceof PiezaEdificio) {
-            gc.setFill(Color.BLACK);
-            gc.fillRect(getCoordenadaX(coordenada),getCoordenadaY(coordenada), 30, 30);
-        }
-        else if (pieza instanceof Mech) {
-            gc.setFill(Color.RED);
-            gc.fillOval(getCoordenadaX(coordenada),getCoordenadaY(coordenada), 30, 30);
-            // if (seleccionado) {
-            //     gc.setStroke(Color.ORANGE);
-            //     gc.setLineWidth(5);
-            //     gc.strokeRect(getCoordenadaX(),getCoordenadaY(), 30, 30);
-            // }
-        }
-        else if (pieza instanceof Vek) {
-            gc.setFill(Color.GREEN);
-            gc.fillOval(getCoordenadaX(coordenada),getCoordenadaY(coordenada), 30, 30);
-        }
+        gc.setFill(Color.DARKGRAY);
+        gc.fillRect(getX(), getY(), 30, 30);
     }
 
-    public int getCoordenadaX(Coordenada coordenada) {
-        return (coordenada.getX())*60 + 15;
+    @Override
+    public void seleccionarMontania(PiezaMontania montania) {
+        GraphicsContext gc = canvas.getGraphicsContext2D();
+        gc.setFill(Color.BROWN);
+        gc.fillRect(getX(), getY(), 30, 30);
     }
 
-    public int getCoordenadaY(Coordenada coordenada) {
-        return (coordenada.getY())*60 + 15;
+    @Override
+    public void seleccionarMech(Mech mech) {
+        GraphicsContext gc = canvas.getGraphicsContext2D();
+        gc.setFill(Color.RED);
+        gc.fillOval(getX(), getY(), 30, 30);
+        gc.setFill(Color.BLACK);
+        gc.fillText(mech.nombre(), getX() - 12, getY() + 40);
+
     }
+
+    @Override
+    public void seleccionarVek(Vek vek) {
+        GraphicsContext gc = canvas.getGraphicsContext2D();
+        gc.setFill(Color.GREEN);
+        gc.fillOval(getX(), getY(), 30, 30);
+        gc.setFill(Color.BLACK);
+        gc.fillText(vek.nombre(), getX() - 12, getY() + 40);
+    }
+
+    @Override
+    public void seleccionarCasilla(Casilla casilla) {
+        this.coordenadaActual = casilla.getCoordenada();
+    }
+
+    private int getX() { return this.coordenadaActual.getX() * 60 + 15; }
+    private int getY() { return this.coordenadaActual.getY() * 60 + 15; }
 }

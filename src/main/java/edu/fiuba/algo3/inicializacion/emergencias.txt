@@ -1,0 +1,5 @@
+Saltador (2,3)
+Avispón (5,2)
+Luciérnaga (1,6)
+Saltador (6,4)
+Avispón (3,7)

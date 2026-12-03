@@ -9,6 +9,6 @@ public class RedElectrica {
         return this.vida<1;
     }
     public int integridadActual(){
-        return this.vida;
+        return Math.max(0,vida);
     }
 }

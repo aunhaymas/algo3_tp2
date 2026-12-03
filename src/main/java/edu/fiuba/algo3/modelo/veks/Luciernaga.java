@@ -13,4 +13,8 @@ public class Luciernaga extends Vek {
     public void atacar(Atacable objetivo) {
         objetivo.recibirAtaque(ataque);
     }
+    @Override
+    public String nombre() {
+        return "Luciernaga";
+    }
 }

@@ -1,4 +1,4 @@
-package edu.fiuba.algo3.vistas.eventos;
+package edu.fiuba.algo3.controllers.eventos;
 
 import java.util.List;
 
@@ -23,7 +23,6 @@ public class DeshacerMovimientoEventHandler implements EventHandler<ActionEvent>
     @Override 
     public void handle(ActionEvent e) {
         partida.deshacerMovimiento();
-        partida.notificarTodos();
     }
 
 }

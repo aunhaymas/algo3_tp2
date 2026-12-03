@@ -25,7 +25,7 @@ public class EstadoEmergencia implements EstadoCasilla{
 
     @Override
     public boolean estaLibre() {
-        return false;
+        return true;
     }
 
     @Override
@@ -54,12 +54,17 @@ public class EstadoEmergencia implements EstadoCasilla{
     }
 
     @Override
+    public EstadoCasilla recibirPieza(Pieza pieza,Casilla casilla) {
+        return new EstadoEmergenciaFallida(pieza);
+    }
+
+    @Override
     public EstadoCasilla resolverEmergenciaIniciarTurno() {
         return new EstadoOcupada(this.pieza);
     }
 
     @Override
     public void serSeleccionadoPor(Seleccionador seleccionador) {
-        // de fase emergencia a fase vek nadie puede seleccionarl
+
     }
 }

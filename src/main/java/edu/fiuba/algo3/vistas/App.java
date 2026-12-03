@@ -1,5 +1,6 @@
 package edu.fiuba.algo3.vistas;
 
+import java.nio.file.Path;
 import java.util.List;
 
 import edu.fiuba.algo3.SystemInfo;
@@ -8,9 +9,14 @@ import edu.fiuba.algo3.modelo.mechs.Mech;
 import edu.fiuba.algo3.modelo.mechs.MechDeArtilleria;
 import edu.fiuba.algo3.modelo.mechs.MechDeCanon;
 import edu.fiuba.algo3.modelo.mechs.MechDeCombate;
+import edu.fiuba.algo3.modelo.partida.ArmadorDePartida;
+import edu.fiuba.algo3.modelo.partida.Partida;
+import edu.fiuba.algo3.modelo.tablero.LectorArchivo;
 import edu.fiuba.algo3.modelo.tablero.ParserTablero;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.terrenos.TerrenosFactory;
+import edu.fiuba.algo3.modelo.unidades.ParserUnidades;
+import edu.fiuba.algo3.modelo.unidades.UnidadesFactory;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
@@ -24,10 +30,19 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) {
-        // var javaVersion = SystemInfo.javaVersion();
-        // var javafxVersion = SystemInfo.javafxVersion();
+        ArmadorDePartida armador = new ArmadorDePartida(
+                new LectorArchivo(),
+                new ParserTablero(new TerrenosFactory()),
+                new ParserUnidades(new UnidadesFactory())
+        );
 
-        ContenedorTablero contenedorTablero = new ContenedorTablero(stage);
+        Partida partida = armador.armarPartida(
+                Path.of("src/main/java/edu/fiuba/algo3/inicializacion/mapa.txt"),
+                Path.of("src/main/java/edu/fiuba/algo3/inicializacion/unidades.txt"),
+                Path.of("src/main/java/edu/fiuba/algo3/inicializacion/emergencias.txt")
+        );
+
+        ContenedorTablero contenedorTablero = new ContenedorTablero(stage, partida);
         var scene = new Scene(contenedorTablero, 640, 640);
 
         ContenedorBienvenido contenedorBienvenido = new ContenedorBienvenido(stage, scene);
@@ -35,6 +50,11 @@ public class App extends Application {
 
         stage.setScene(bienvenida);
         stage.show();
+        partida.agregarObserver(observable -> {
+            if (partida.esGameOver()) {
+                stage.setScene(new Scene(new VistaFinDeJuego(stage, partida), 800, 600));
+            }
+        });
     }
 
     public static void main(String[] args) {

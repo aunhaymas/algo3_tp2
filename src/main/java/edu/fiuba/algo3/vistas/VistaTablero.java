@@ -31,6 +31,8 @@ public class VistaTablero implements Observer {
     }
 
     public void dibujar() {
+        GraphicsContext gc = canvas.getGraphicsContext2D();
+        gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
         for (VistaCasilla casilla: casillas) {
             casilla.dibujar();
         }

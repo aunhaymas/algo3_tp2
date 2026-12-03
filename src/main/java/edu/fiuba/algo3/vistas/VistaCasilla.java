@@ -14,29 +14,27 @@ import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
 
 public class VistaCasilla {
-    Casilla casilla;
-    Coordenada coordenada;
-    Canvas canvas;
-    VistaPieza vistaPieza;
+    private final Casilla casilla;
+    private final Coordenada coordenada;
+    private final Canvas canvas;
+    private final VistaPieza vistaPieza;
+
     public VistaCasilla(Casilla casilla, Canvas canvas) {
         this.casilla = casilla;
         this.coordenada = casilla.getCoordenada();
         this.canvas = canvas;
+        this.vistaPieza = new VistaPieza(canvas);
     }
 
     public void dibujar() {
         GraphicsContext gc = canvas.getGraphicsContext2D();
         gc.setFill(getColor());
-        gc.fillRect(getCoordenadaX(),getCoordenadaY(), 60, 60);
+        gc.fillRect(getCoordenadaX(), getCoordenadaY(), 60, 60);
         gc.setStroke(Color.BLACK);
         gc.setLineWidth(5);
-        gc.strokeRect(getCoordenadaX(),getCoordenadaY(), 60, 60);
-        if (casilla.estaLibre() || casilla.esEmergencia()) {
-            this.vistaPieza = null;
-        } else {
-            this.vistaPieza = new VistaPieza(casilla.obtenerPieza(), canvas);
-            this.vistaPieza.dibujar(coordenada);
-        }
+        gc.strokeRect(getCoordenadaX(), getCoordenadaY(), 60, 60);
+
+        this.vistaPieza.dibujarEn(this.casilla);
     }
 
     public Paint getColor() {

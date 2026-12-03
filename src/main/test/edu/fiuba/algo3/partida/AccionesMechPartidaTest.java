@@ -1,4 +1,4 @@
-package edu.fiuba.algo3.movimiento;
+package edu.fiuba.algo3.partida;
 
 import edu.fiuba.algo3.modelo.Casilla;
 import edu.fiuba.algo3.modelo.Coordenada;
@@ -11,7 +11,6 @@ import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.veks.Saltador;
 import edu.fiuba.algo3.modelo.veks.Vek;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 
 import java.util.List;
 
@@ -148,10 +147,7 @@ public class AccionesMechPartidaTest {
         partida.atacar(new Coordenada(0, 2)); // mech ataca al vek adyacente
 
 
-        partida.terminarTurno(); // FaseJugador-> FaseResolucion
-        partida.avanzarFase();   // FaseResolucion-> FaseEmergencia
-        partida.avanzarFase();   // FaesEmergencia -> faseVek
-        partida.avanzarFase();   // FaseVek -> vek se acerca al jugador
+        partida.terminarTurno(); // FaseJugador->pasa por todas las fases hasta volver a FaseJugador
 
         // turno 2
         // El Mech se mueve y ataca en el nuevo turno:
@@ -207,10 +203,10 @@ public class AccionesMechPartidaTest {
         partida.atacar(new Coordenada(0, 1));
 
         partida.terminarTurno(); // FaseResolucion
-        // 5 turnos son 20 fases. ya pasaron 2
-        for (int i = 0; i < 18; i++) { // en 18 fases se cumplen los 5 turnos
-            partida.avanzarFase();
-        }
+        partida.terminarTurno();
+        partida.terminarTurno();
+        partida.terminarTurno();
+        partida.terminarTurno();
 
         assertTrue(partida.esGameOver());
         assertFalse(partida.sePerdio());

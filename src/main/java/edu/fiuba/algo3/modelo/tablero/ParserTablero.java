@@ -4,6 +4,7 @@ import java.util.List;
 
 import edu.fiuba.algo3.modelo.Casilla;
 import edu.fiuba.algo3.modelo.Coordenada;
+import edu.fiuba.algo3.modelo.RedElectrica;
 import edu.fiuba.algo3.modelo.excepciones.MapaInvalidoException;
 import edu.fiuba.algo3.modelo.terrenos.TerrenosFactory;
 import edu.fiuba.algo3.modelo.terrenos.TipoTerreno;
@@ -57,4 +58,22 @@ public class ParserTablero {
             }
         }
     }
+
+    public Tablero parsear(List<String> lineas, RedElectrica red) {
+        validarVacio(lineas);
+        validarMapa8x8(lineas);
+
+        List<Casilla> casillas = new ArrayList<>();
+        for (int i = 0; i < LARGO_PREDEFINIDO; i++) {
+            String linea = lineas.get(i);
+            for (int j = 0; j < ANCHO_PREDEFINIDO; j++) {
+                char simbolo = linea.charAt(j);
+                Coordenada coordenada = new Coordenada(j, i);
+                Casilla casilla = fabricaTerrenos.crearCasilla(String.valueOf(simbolo), coordenada, red);
+                casillas.add(casilla);
+            }
+        }
+        return new Tablero(casillas);
+    }
+
 }

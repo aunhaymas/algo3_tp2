@@ -43,13 +43,17 @@ public class Partida extends Observable {
     }
 
     public void avanzarFase() {
+        if (esGameOver) return;
         this.faseActual= this.faseActual.avanzarFase(this);
         limpiarTableroDeUnidadesMuertas();
+        notificarTodos();
     }
 
     //fase vek
     public void anunciarAtaquesVek(){
-        this.emergenciaTurnos.get(0).solicitarEmergenciaEn(tablero);
+        if (this.turnoActual - 1 < this.emergenciaTurnos.size()) {
+            this.emergenciaTurnos.get(this.turnoActual - 1).solicitarEmergenciaEn(this.tablero);
+        }
         this.jugadorVek.anunciarAtaques(this.tablero);
     }
 
@@ -61,6 +65,10 @@ public class Partida extends Observable {
 
     public void siguienteTurno(){
         this.turnoActual+=1;
+        for (Mech mech : this.mechsVivos) {
+            mech.reiniciarTurno();
+        }
+
     }
 
     public int turnoActual() {
@@ -72,6 +80,7 @@ public class Partida extends Observable {
     }
 
     public boolean hayMechSeleccionado() {
+
         return this.faseActual.hayMechSeleccionado();
     }
 
@@ -103,7 +112,8 @@ public class Partida extends Observable {
         SeleccionadorDeMechs seleccionadorDeMechs = new SeleccionadorDeMechs();
         this.tablero.serSeleccionadorPor(coordenada,seleccionadorDeMechs);
         Mech mechSeleccionado = seleccionadorDeMechs.obtenerMechSeleccionado();
-        this.faseActual.seleccionarMech(mechSeleccionado, coordenada);
+        this.faseActual.seleccionarMech(mechSeleccionado, coordenada,this.tablero);
+        notificarTodos();
     }
 
     public boolean mechCoordenadaSeleccionada(Coordenada coordenada) {
@@ -116,18 +126,29 @@ public class Partida extends Observable {
 
     public void moverMechSeleccionado(Coordenada destino) {
         this.faseActual.moverMech(tablero, destino);
+        notificarTodos();
     }
     public void atacar(Coordenada objetivo){
         this.faseActual.atacar(this.tablero, objetivo);
         limpiarTableroDeUnidadesMuertas();
+        notificarTodos();
     }
 
     public void deshacerMovimiento() {
         this.faseActual.deshacer(this);
+        notificarTodos();
     }
 
     public void terminarTurno(){
-        this.faseActual = faseActual.terminarTurno();
+        this.faseActual = this.faseActual.terminarTurno();
+        limpiarTableroDeUnidadesMuertas();
+
+        while (!this.esGameOver && !this.faseActual.esperaJugador()) {
+            this.faseActual = this.faseActual.avanzarFase(this);
+            limpiarTableroDeUnidadesMuertas();
+        }
+
+        notificarTodos();
     }
 
     public int cantidadVeksEliminados() {
@@ -141,5 +162,9 @@ public class Partida extends Observable {
 
     public int energiaRedActual() {
         return this.red.integridadActual();
+    }
+
+    public boolean puedeDeshacerMovimiento() {
+        return this.faseActual.puedeDeshacerMovimiento();
     }
 }

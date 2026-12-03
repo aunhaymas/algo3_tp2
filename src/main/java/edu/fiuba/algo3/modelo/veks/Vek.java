@@ -33,6 +33,11 @@ public class Vek extends Unidad {
 	}
 
 	@Override
+	public String nombre() {
+		return "Vek";
+	}
+
+	@Override
 	public void notificarEmpuje(Coordenada direccion) {
 		anuncioAtaque.desplazarAtaque(direccion);
 	}
