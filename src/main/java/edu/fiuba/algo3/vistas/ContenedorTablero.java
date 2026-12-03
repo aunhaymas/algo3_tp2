@@ -19,6 +19,13 @@ public class ContenedorTablero extends VBox {
 
     public ContenedorTablero(Stage stage, Partida partida) {
         super();
+        this.setAlignment(Pos.CENTER);
+        this.setPadding(new Insets(25));
+        this.setSpacing(15);
+
+        PanelEstadoPartida panelEstado = new PanelEstadoPartida(partida);
+
+        this.canvasTablero = new Canvas(480, 480);
         this.stage = stage;
         this.partida = partida;
 
@@ -35,7 +42,7 @@ public class ContenedorTablero extends VBox {
 
         partida.avanzarFase();
 
-        this.getChildren().setAll(this.canvasTablero, panelBotones);
+        this.getChildren().setAll(this.canvasTablero, panelBotones,panelEstado);
     }
 
 }
