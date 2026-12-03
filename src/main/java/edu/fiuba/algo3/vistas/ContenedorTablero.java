@@ -33,7 +33,7 @@ public class ContenedorTablero extends VBox {
         this.setPadding(new Insets(25));
 
         this.canvasTablero = new Canvas(480, 480);
-        VistaTablero vistaTablero = new VistaTablero(partida.obtenerTablero(), canvasTablero);
+        VistaTablero vistaTablero = new VistaTablero(partida, partida.obtenerTablero(), canvasTablero);
         partida.agregarObserver(vistaTablero);
 
         this.panelBotones = new PanelBotones(stage, partida);
