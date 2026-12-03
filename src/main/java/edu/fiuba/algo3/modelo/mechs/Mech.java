@@ -50,8 +50,8 @@ public class Mech extends Unidad {
 
 	public void moverseA(Trayectoria trayectoria) {
 		validarMovimiento(trayectoria);
-		yaSeMovio=true;
 		trayectoria.ejecutarTraslado();
+		yaSeMovio=true;
 	}
 	private void validarMovimiento(Trayectoria trayectoria){
 		if (yaSeMovio){
