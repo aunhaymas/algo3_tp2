@@ -36,7 +36,6 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) {
-        Thread.setDefaultUncaughtExceptionHandler(App::mostrarError);
         ArmadorDePartida armador = new ArmadorDePartida(
                 new LectorArchivo(),
                 new ParserTablero(new TerrenosFactory()),
@@ -62,31 +61,6 @@ public class App extends Application {
                 stage.setScene(new Scene(new VistaFinDeJuego(stage, partida), 800, 600));
             }
         });
-    }
-
-    private static void mostrarError(Thread thread, Throwable throwable) {
-        throwable.printStackTrace();
-
-        // Esto se asegura de que la alerta se muestre en el hilo de la interfaz de usuario
-        Platform.runLater(() -> {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Hubo un Error");
-            alert.setHeaderText(null);
-            alert.setGraphic(null);
-            alert.setContentText(throwable.getMessage() != null 
-                ? throwable.getMessage() 
-                : throwable.toString());
-
-            DialogPane dialogPane = alert.getDialogPane();
-            dialogPane.setStyle("-fx-font-size: 16px; -fx-alignment: center;");
-
-            alert.showAndWait();
-        });
-
-
-        // ContenedorError contenedorError = new ContenedorError(stage, mensaje);
-        // var errorScene = new Scene(contenedorError, 480, 220);
-        // stage.setScene(errorScene);
     }
 
     public static void main(String[] args) {
