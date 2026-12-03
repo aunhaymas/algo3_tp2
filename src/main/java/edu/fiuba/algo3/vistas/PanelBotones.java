@@ -42,7 +42,6 @@ public class PanelBotones extends HBox implements Observer {
     }
 
     public void habilitarBotonMover(Coordenada coordenada) {
-        System.out.println("Habilitando boton mover a coordenada: " + coordenada);
         mover.setDisable(false);
         MoverMechEventHandler moverMechEventHandler = new MoverMechEventHandler(partida,coordenada,this);
         mover.setOnAction(moverMechEventHandler);

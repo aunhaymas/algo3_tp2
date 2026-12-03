@@ -27,7 +27,6 @@ public class FaseJugador implements FaseTurno {
 
     @Override
     public boolean hayMechSeleccionado() {
-        System.out.println("Mech seleccionado: " + this.mechSeleccionado);
         return this.mechSeleccionado != null;
     }
 

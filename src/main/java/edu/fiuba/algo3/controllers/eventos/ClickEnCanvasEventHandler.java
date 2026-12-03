@@ -33,7 +33,6 @@ public class ClickEnCanvasEventHandler implements EventHandler<MouseEvent> {
             panelBotones.deshabilitarBotonAtacar();
         } else {
             boolean hayMechSeleccionado = partida.hayMechSeleccionado();
-            System.out.println("Click en coordenada: " + coordenadaClick + ", hay mech seleccionado: " + hayMechSeleccionado);
             if (hayMechSeleccionado) {
                 panelBotones.habilitarBotonMover(coordenadaClick);
                 panelBotones.habilitarBotonAtacar(coordenadaClick);

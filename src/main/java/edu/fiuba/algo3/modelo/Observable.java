@@ -5,13 +5,6 @@ import java.util.List;
 
 public abstract class Observable {
     private List<Observer> vistas = new ArrayList<>();
-    
-    // // El contexto
-    // private Tablero tablero;
-    // private List<Mech> mechs = new ArrayList<>();
-    // private List<Vek> veks = new ArrayList<>();
-    // private Partida partida;
-    // private Mech selectedMech;
 
 
     public void agregarObserver(Observer o) {
@@ -23,35 +16,4 @@ public abstract class Observable {
             vista.update(this);
         }
     }
-
-    // public void setTablero(Tablero tablero) {
-    //     this.tablero = tablero;
-    //     this.notificarTodos();
-    // }
-
-    // public void setPartida() {
-    //     this.partida = new Partida(this.tablero, new RedElectrica(), this.mechs);
-    //     this.notificarTodos();
-    // }
-
-    // public void avanzarPartida() {
-    //     this.partida.avanzarFase();
-    //     this.notificarTodos();
-    // }
-
-    // public void seleccionarMechEn(Coordenada coordenada) {
-    //     partida.seleccionarMechEn(coordenada);
-    //     System.out.println("Mech seleccionado en coordenada: " + coordenada.getX() + ", " + coordenada.getY());
-    //     this.notificarTodos();
-    // }
-
-    // public void colocarMech(Mech mech, Coordenada coordenada) {
-    //     this.tablero.colocarPieza(mech, coordenada);
-    //     this.mechs.add(mech);
-    //     this.notificarTodos();
-    // }
-
-    // public Coordenada obtenerCoordenada(Pieza pieza) {
-    //     return tablero.obtenerCasilla(pieza).getCoordenada();
-    // }
 }
