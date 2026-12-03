@@ -51,4 +51,6 @@ public class PiezaEdificio implements Pieza {
     public void serSeleccionadoPor(Seleccionador seleccionador) {
         seleccionador.seleccionarEdificio(this);
     }
+    @Override
+    public void serEmpujada(Casilla origen, Casilla destino) {}
 }

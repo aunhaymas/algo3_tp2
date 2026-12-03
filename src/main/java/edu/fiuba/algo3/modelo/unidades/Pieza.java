@@ -18,4 +18,7 @@ public interface Pieza extends Seleccionable {
     void notificarEmpuje(Coordenada direccion);
 
     void serSeleccionadoPor(Seleccionador seleccionador);
+    default void serEmpujada(Casilla origen, Casilla destino) {
+        destino.recibirEmpuje(origen, this);
+    }
 }
