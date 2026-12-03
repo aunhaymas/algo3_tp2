@@ -1,6 +1,7 @@
 package edu.fiuba.algo3.vistas;
 
 import edu.fiuba.algo3.controllers.eventos.AtacarEventHandler;
+import edu.fiuba.algo3.controllers.eventos.TerminarTurnoEventHandler;
 import edu.fiuba.algo3.modelo.Coordenada;
 import edu.fiuba.algo3.modelo.Observable;
 import edu.fiuba.algo3.modelo.Observer;
@@ -16,6 +17,7 @@ public class PanelBotones extends HBox implements Observer {
     Button mover;
     Button atacar;
     Button deshacer;
+    Button terminarTurno;
     Stage stage;
     Partida partida;
 
@@ -33,8 +35,9 @@ public class PanelBotones extends HBox implements Observer {
         deshacer = new Button("Deshacer");
         deshacer.setDisable(true);
         deshacer.setOnAction(new DeshacerMovimientoEventHandler(partida));
-
-        this.getChildren().addAll(mover, atacar, deshacer);
+        terminarTurno = new Button("Terminar Turno");
+        terminarTurno.setOnAction(new TerminarTurnoEventHandler(partida));
+        this.getChildren().addAll(mover, atacar, deshacer,terminarTurno);
         partida.agregarObserver(this);
     }
 
@@ -53,6 +56,12 @@ public class PanelBotones extends HBox implements Observer {
     @Override
     public void update(Observable observable) {
         deshacer.setDisable(!this.partida.puedeDeshacerMovimiento());
+        terminarTurno.setDisable(this.partida.esGameOver());
+
+        if (!this.partida.hayMechSeleccionado() || this.partida.esGameOver()) {
+            mover.setDisable(true);
+            atacar.setDisable(true);
+        }
     }
 
     public void habilitarBotonAtacar(Coordenada coordenada) {

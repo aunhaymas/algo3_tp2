@@ -65,6 +65,10 @@ public class Partida extends Observable {
 
     public void siguienteTurno(){
         this.turnoActual+=1;
+        for (Mech mech : this.mechsVivos) {
+            mech.reiniciarTurno();
+        }
+
     }
 
     public int turnoActual() {

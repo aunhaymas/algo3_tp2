@@ -130,6 +130,7 @@ public class Casilla implements Atacable,Seleccionable{
     public void recibirAtaque(Ataque ataque) {
 
         Empuje empuje = this.estado.recibirAtaque(ataque);
+
         empuje.empujar(this);
     }
 

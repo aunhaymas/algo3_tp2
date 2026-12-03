@@ -59,6 +59,9 @@ public class Mech extends Unidad {
 		yaSeMovio=true;
 	}
 	private void validarMovimiento(Trayectoria trayectoria){
+		if (yaAtaco) {
+			throw new UnidadYaAtacoException("El Mech no puede moverse después de atacar");
+		}
 		if (yaSeMovio){
 			throw new UnidadYaSeMovioException("El Mech ya se movio!");
 		}
@@ -71,6 +74,13 @@ public class Mech extends Unidad {
 	}
 
 	public void atacar(Tablero tablero, Coordenada coordenada) {
+		if (yaAtaco){
+			throw new UnidadYaAtacoException("Mech ya ataco");
+		}
+		if (!this.puedeAtacar()) {
+			throw new UnidadSumergidaException("El Mech no puede atacar mientras está en el Agua.");
+		}
+		yaAtaco=true;
 		tablero.procesarAtaque(this, coordenada);
 	}
 
@@ -111,5 +121,10 @@ public class Mech extends Unidad {
 	}
 	public boolean puedeDeshacerMovimiento() {
 		return this.yaSeMovio && !this.yaAtaco && !this.yaCanceloMovimiento;
+	}
+	public void reiniciarTurno() {
+		this.yaSeMovio = false;
+		this.yaAtaco = false;
+		this.yaCanceloMovimiento = false;
 	}
 }

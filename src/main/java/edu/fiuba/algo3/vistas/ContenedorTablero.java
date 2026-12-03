@@ -33,7 +33,7 @@ public class ContenedorTablero extends VBox {
         ClickEnCanvasEventHandler clickHandler = new ClickEnCanvasEventHandler(canvasTablero, partida, panelBotones);
         canvasTablero.setOnMouseClicked(clickHandler);
 
-        partida.avanzarFase(); // Corre la fase FaseVek inicial
+        partida.avanzarFase();
 
         this.getChildren().setAll(this.canvasTablero, panelBotones);
     }

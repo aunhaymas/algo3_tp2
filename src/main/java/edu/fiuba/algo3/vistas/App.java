@@ -50,6 +50,11 @@ public class App extends Application {
 
         stage.setScene(bienvenida);
         stage.show();
+        partida.agregarObserver(observable -> {
+            if (partida.esGameOver()) {
+                stage.setScene(new Scene(new VistaFinDeJuego(stage, partida), 800, 600));
+            }
+        });
     }
 
     public static void main(String[] args) {
