@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class ArmadorDePartidaTest {
     @Test
     void armaUnaPartidaCompletaUsandoArchivos() {
-        Path archivoMapa = Path.of("src/main/java/edu/fiuba/algo3/inicializacion/tableroTest.txt");
+        Path archivoMapa = Path.of("src/main/java/edu/fiuba/algo3/inicializacion/mapa.txt");
         Path archivoUnidades = Path.of("src/main/java/edu/fiuba/algo3/inicializacion/unidades.txt");
         Path archivoEmergencias = Path.of("src/main/java/edu/fiuba/algo3/inicializacion/emergencias.txt");
 
