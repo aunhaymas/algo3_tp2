@@ -169,7 +169,7 @@ public class Casilla implements Atacable,Seleccionable{
     }
 
     public void empujar(Direccion direccion) {
-        if (this.estaLibre()) return;
+        if (this.tablero == null || this.estaLibre()) return;
         Casilla adyacente = this.casillaAdyacente(direccion);
         this.empujarA(adyacente);
     }
