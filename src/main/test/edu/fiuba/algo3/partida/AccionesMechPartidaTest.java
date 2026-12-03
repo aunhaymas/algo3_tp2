@@ -147,10 +147,7 @@ public class AccionesMechPartidaTest {
         partida.atacar(new Coordenada(0, 2)); // mech ataca al vek adyacente
 
 
-        partida.terminarTurno(); // FaseJugador-> FaseResolucion
-        partida.avanzarFase();   // FaseResolucion-> FaseEmergencia
-        partida.avanzarFase();   // FaesEmergencia -> faseVek
-        partida.avanzarFase();   // FaseVek -> vek se acerca al jugador
+        partida.terminarTurno(); // FaseJugador->pasa por todas las fases hasta volver a FaseJugador
 
         // turno 2
         // El Mech se mueve y ataca en el nuevo turno:

@@ -15,4 +15,7 @@ public interface FaseTurno {
     default FaseTurno terminarTurno() {
         return this;
     }
+    default boolean esperaJugador() {
+        return false;
+    }
 }

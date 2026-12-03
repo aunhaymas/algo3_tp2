@@ -61,5 +61,8 @@ public class FaseJugador implements FaseTurno {
     public void deshacer(Partida p) {
         comandoMover.deshacer(); // mech ya lanza exception si se intenta deshacer 2 veces
     }
-
+    @Override
+    public boolean esperaJugador() {
+        return true;
+    }
 }

@@ -128,7 +128,14 @@ public class Partida extends Observable {
     }
 
     public void terminarTurno(){
-        this.faseActual = faseActual.terminarTurno();
+        this.faseActual = this.faseActual.terminarTurno();
+        limpiarTableroDeUnidadesMuertas();
+
+        while (!this.esGameOver && !this.faseActual.esperaJugador()) {
+            this.faseActual = this.faseActual.avanzarFase(this);
+            limpiarTableroDeUnidadesMuertas();
+        }
+
         notificarTodos();
     }
 
