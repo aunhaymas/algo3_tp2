@@ -22,7 +22,8 @@ public class EvaluadorVek implements Evaluador{
     private Decision seleccionarMejorOpcion(Vek vek) {
         if (ataqueEdificio != null) return new DecisionAtaqueEdificio(ataqueEdificio,vek);
         if (ataqueMech!=null) return new DecisionAtaqueMech(ataqueMech,vek);
-        return new DecisionAcercarseAEdificio(acercarseAEdificio,vek);
+        if (acercarseAEdificio != null) return new DecisionAcercarseAEdificio(acercarseAEdificio,vek);
+        return new DecisionQuedarseQuieto();
     }
 
     @Override

@@ -7,7 +7,7 @@ public class RedElectrica {
     private int vida;
 
     public RedElectrica() {
-        this.vida=50;
+        this.vida=5;
     }
 
     public void edificioDestruido(){
