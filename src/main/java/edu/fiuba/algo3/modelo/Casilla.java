@@ -162,7 +162,8 @@ public class Casilla implements Atacable,Seleccionable{
 
     public void moverContenidoA(Casilla destino) {
         if (!destino.estaLibre()) {
-            coordenada.throwPosicionOcupada();
+            // la casilla destino esta ocupada, y es quien debe indicar el error.
+            destino.getCoordenada().throwPosicionOcupada();
         }
         destino.recibirPieza(this.removerPieza());
         this.limpiarCasilla();
