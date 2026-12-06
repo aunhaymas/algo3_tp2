@@ -78,7 +78,7 @@ public class Mech extends Unidad {
 			throw new UnidadYaAtacoException("Mech ya ataco");
 		}
 		if (!this.puedeAtacar()) {
-			throw new UnidadSumergidaException("El Mech no puede atacar mientras está en el Agua.");
+			throw new UnidadSumergidaException("El Mech no puede atacar.");
 		}
 		tablero.procesarAtaque(this, coordenada);
 		yaAtaco=true;
