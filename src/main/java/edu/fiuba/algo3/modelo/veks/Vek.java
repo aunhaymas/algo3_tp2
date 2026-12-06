@@ -12,7 +12,6 @@ import java.util.List;
 
 public class Vek extends Unidad {
 	AnuncioDeAtaque anuncioAtaque;
-	private final EvaluadorVek evaluadorOpciones = new EvaluadorVek();
 
 	// Temporal
 	public Vek() {
@@ -60,7 +59,7 @@ public class Vek extends Unidad {
 
 	public AnuncioDeAtaque tomarDecision(List<Opcion> opciones) {
 		// la estrategia evaluador decide que opcion es la mejor
-		return this.evaluadorOpciones.tomarDecision(opciones,this);
+		return new EvaluadorVek().tomarDecision(opciones,this);
 	}
 
 }
