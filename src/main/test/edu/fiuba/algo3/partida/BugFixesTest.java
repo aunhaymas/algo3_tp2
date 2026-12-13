@@ -22,6 +22,7 @@ import edu.fiuba.algo3.modelo.veks.Saltador;
 import edu.fiuba.algo3.modelo.veks.Vek;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestReporter;
+import org.mockito.Mockito;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -65,16 +66,52 @@ public class BugFixesTest {
 
     @Test
     void casoDeUsoProfesor(){
+        List<String> mapa = List.of(
+                "SSMMMMSS",
+                "SSSSSSSS",
+                "SSESSESS",
+                "SSSSSSSS",
+                "SSESSESS",
+                "SMSASSAS",
+                "SÁESSEÁS",
+                "SAMMMMÁS"
+        );
+
+        List<String> unidades = List.of(
+                "Mech de Combate (3,1)",
+                "Mech Cañon (2,5)",
+                "Mech de Artillería (1,1)",
+                "Saltador (6,1)",
+                "Luciérnaga (7,5)",
+                "Avispón (1,6)"
+        );
+
+        List<String> emergencias = List.of(
+                "Saltador (2,3)",
+                "Avispón (5,2)",
+                "Luciérnaga (1,6)",
+                "Saltador (6,4)",
+                "Avispón (3,7)"
+
+        );
+
+        LectorArchivo lectorMock = Mockito.mock(LectorArchivo.class);
+        Mockito.when(lectorMock.leerArchivo(Path.of("mapa"))).thenReturn(mapa);
+        Mockito.when(lectorMock.leerArchivo(Path.of("unidades"))).thenReturn(unidades);
+        Mockito.when(lectorMock.leerArchivo(Path.of("emergencias"))).thenReturn(emergencias);
+
         ArmadorDePartida armador = new ArmadorDePartida(
-                new LectorArchivo(),
+                lectorMock,
                 new ParserTablero(new TerrenosFactory()),
                 new ParserUnidades(new UnidadesFactory())
         );
-        Partida partida = armador.armarPartida(
-                Path.of("src/main/java/edu/fiuba/algo3/inicializacion/mapa.txt"),
-                Path.of("src/main/java/edu/fiuba/algo3/inicializacion/unidades.txt"),
-                Path.of("src/main/java/edu/fiuba/algo3/inicializacion/emergencias.txt")
-        );
+
+        //para cuando moquito lea
+        Path rutaMapa = Path.of("mapa");
+        Path rutaUnidades = Path.of("unidades");
+        Path rutaEmergencias = Path.of("emergencias");
+
+        Partida partida = armador.armarPartida(rutaMapa, rutaUnidades, rutaEmergencias);
         partida.avanzarFase();
         partida.seleccionarMechEn(new Coordenada(1,1));//mech artilleria
         partida.atacar(new Coordenada(1,6)); // ataca a avispon
