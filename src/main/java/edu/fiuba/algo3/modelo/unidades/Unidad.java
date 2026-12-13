@@ -115,4 +115,16 @@ public abstract class Unidad implements Pieza,Atacable {
 	public void salirDelAgua() {
 		this.estadoUnidad = this.estadoUnidad.salirDelAgua();
 	}
+
+	public void aplicarEfectoSuelo() {
+		this.tipoMovimiento.sobreSuelo(this);
+	}
+
+	public void aplicarEfectoAcido() {
+		this.tipoMovimiento.sobreAcido(this);
+	}
+
+	public void aplicarEfectoAgua() {
+		this.tipoMovimiento.sobreAgua(this);
+	}
 }

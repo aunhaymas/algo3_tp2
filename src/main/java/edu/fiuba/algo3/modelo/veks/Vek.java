@@ -3,6 +3,7 @@ package edu.fiuba.algo3.modelo.veks;
 import edu.fiuba.algo3.modelo.Casilla;
 import edu.fiuba.algo3.modelo.Coordenada;
 import edu.fiuba.algo3.modelo.Seleccionador;
+import edu.fiuba.algo3.modelo.estadosUnidad.Muerta;
 import edu.fiuba.algo3.modelo.unidades.TerrestreVek;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 import edu.fiuba.algo3.modelo.veks.comportamiento.*;
@@ -27,11 +28,6 @@ public class Vek extends Unidad {
 	}
 
 	@Override
-	public void entrarEn(Casilla casilla) {
-		casilla.aplicarEfecto(this);
-	}
-
-	@Override
 	public String nombre() {
 		return "Vek";
 	}
@@ -49,7 +45,7 @@ public class Vek extends Unidad {
 
 	@Override
     public void sumergir() {
-        this.recibirDaño(this.vida); 
+        this.estadoUnidad = new Muerta();
     }
 
     public AnuncioDeAtaque anunciarAtaque(Coordenada objetivo) {
