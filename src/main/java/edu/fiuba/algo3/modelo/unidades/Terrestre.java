@@ -31,10 +31,11 @@ public class Terrestre implements TipoMovimiento{
     @Override
     public void sobreAcido(Unidad unidad) {
         unidad.contaminar();
+        unidad.salirDelAgua();
     }
 
     @Override
     public void sobreSuelo(Unidad unidad) {
-        //TODO
+        unidad.salirDelAgua();
     }
 }

@@ -7,18 +7,9 @@ import edu.fiuba.algo3.modelo.empujes.EmpujeNulo;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
 public class Muerta extends EstadoUnidad {
-    @Override
-    public int calcularDañoRecibido(int dañoBase) {
-        return 0;
-    }
 
     @Override
     public boolean puedeAtacar() {
-        return false;
-    }
-
-    @Override
-    public boolean estaContaminado() {
         return false;
     }
 

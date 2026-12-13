@@ -6,18 +6,10 @@ import edu.fiuba.algo3.modelo.unidades.Unidad;
 
 public class Contaminado extends EstadoUnidad {
 	@Override
-	public int calcularDañoRecibido(int dañoBase) {
-		return 2 * dañoBase;
-	}
-	@Override
 	public boolean puedeAtacar() {
 		return true;
 	}
 
-	@Override
-	public boolean estaContaminado() {
-		return true;
-	}
 
 	@Override
 	public boolean estaDestruida() {

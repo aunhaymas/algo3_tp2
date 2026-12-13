@@ -65,7 +65,7 @@ public abstract class Unidad implements Pieza,Atacable {
 	}
 
 	public void sumergir() {
-		this.estadoUnidad = new Sumergido();
+		this.estadoUnidad = this.estadoUnidad.sumergir();
 	}
 
 	public boolean puedeAtacar() {
@@ -104,7 +104,7 @@ public abstract class Unidad implements Pieza,Atacable {
 		return this.movimientos;
     }
 
-	public boolean puedeAtacarDesde(Tablero tablero, Coordenada origenAtaque, Coordenada destinoAtaque) {;
+	public boolean puedeAtacarDesde(Tablero tablero, Coordenada origenAtaque, Coordenada destinoAtaque) {
 		if (origenAtaque.equals(destinoAtaque)) return false;
 		if (!origenAtaque.estaAlineadaCon(destinoAtaque)) return false;
 		return this.ataque.puedeAtacar(tablero.crearTrayectoria(origenAtaque,destinoAtaque));
@@ -113,6 +113,6 @@ public abstract class Unidad implements Pieza,Atacable {
     public abstract String nombre();
 
 	public void salirDelAgua() {
-		//TODO o quitar
+		this.estadoUnidad = this.estadoUnidad.salirDelAgua();
 	}
 }
