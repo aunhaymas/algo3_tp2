@@ -49,7 +49,7 @@ public class VekSeMueveAEdificioDestruidoYAtacaTest {
         tablero.colocarPieza(edificio2, new Coordenada(1, 1));
         // Crea un mech y lo posiciona en el tablero, en una posicion cercana al edificio
         Mech mech = new MechDeCombate();
-        tablero.colocarPieza(mech, new Coordenada(5, 1));
+        tablero.colocarPieza(mech, new Coordenada(6, 1));
         // Crea una partida con el tablero, el vek y el mech
         Partida partida = new Partida(tablero, red, List.of(mech));
 
@@ -63,8 +63,11 @@ public class VekSeMueveAEdificioDestruidoYAtacaTest {
         // En este test, el edificio1 debió ser destruido, 
         assertTrue(edificio1.estaDestruida());
         Coordenada coordenadaVek = tablero.obtenerCasilla(vek).getCoordenada();
-        assertEquals(6, coordenadaVek.getX()); // Avispon salta a la posicion de Edificio destruido
+        assertEquals(6, coordenadaVek.getX()); // Avispon salta a la siguiente casilla libre
         assertEquals(3, coordenadaVek.getY());
+        Casilla oldCasillaVek = tablero.obtenerCasilla(new Coordenada(3,3));
+        // Como vek saltó, esta casilla debería estar libre.
+        assertTrue(oldCasillaVek.estaLibre());
 
         partida.terminarTurno(); // El error de PosicionOcupadaException fue hallado aqui.
 
