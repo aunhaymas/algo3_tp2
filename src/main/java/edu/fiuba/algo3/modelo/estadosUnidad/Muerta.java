@@ -18,11 +18,6 @@ public class Muerta extends EstadoUnidad {
     }
 
     @Override
-    public void aplicarA(Unidad unidad) {
-
-    }
-
-    @Override
     public boolean estaContaminado() {
         return false;
     }

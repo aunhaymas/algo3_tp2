@@ -15,12 +15,6 @@ public class Sumergido extends EstadoUnidad {
     public boolean puedeAtacar() {
         return false;
     }
-
-	@Override
-	public void aplicarA(Unidad unidad) {
-		unidad.sumergir();
-	}
-
 	@Override
 	public boolean estaContaminado() {
 		return false;

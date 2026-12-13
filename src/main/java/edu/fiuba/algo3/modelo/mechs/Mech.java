@@ -1,6 +1,7 @@
 package edu.fiuba.algo3.modelo.mechs;
 
 import edu.fiuba.algo3.modelo.*;
+import edu.fiuba.algo3.modelo.estadosUnidad.Defensa;
 import edu.fiuba.algo3.modelo.estadosUnidad.EstadoUnidad;
 import edu.fiuba.algo3.modelo.excepciones.*;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
@@ -15,12 +16,15 @@ public class Mech extends Unidad {
 	private boolean yaCanceloMovimiento;
 	private static  class MementoMech implements Memento{
 		private final EstadoUnidad estadoUnidad;
-		private MementoMech(EstadoUnidad estadoUnidad){
+		private final Defensa defensa;
+		private MementoMech(EstadoUnidad estadoUnidad, Defensa defensa){
 			this.estadoUnidad = estadoUnidad;
-		}
+            this.defensa = defensa;
+        }
 		@Override
 		public void restaurarEstadoEn(Mech mech) {
 			mech.estadoUnidad = this.estadoUnidad;
+			mech.defensa = this.defensa;
 		}
 	}
 	public Mech() {
@@ -114,7 +118,7 @@ public class Mech extends Unidad {
 
 	}
 	public Memento guardarEstado(){
-		return new MementoMech(this.estadoUnidad);
+		return new MementoMech(this.estadoUnidad,this.defensa);
 	}
 	public void restaurarEstado(Memento memento){
 		memento.restaurarEstadoEn(this);

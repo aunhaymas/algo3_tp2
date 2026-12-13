@@ -15,11 +15,6 @@ public class Contaminado extends EstadoUnidad {
 	}
 
 	@Override
-	public void aplicarA(Unidad unidad) {
-		unidad.contaminar();
-	}
-
-	@Override
 	public boolean estaContaminado() {
 		return true;
 	}

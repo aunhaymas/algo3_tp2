@@ -14,6 +14,7 @@ public abstract class Unidad implements Pieza,Atacable {
 	protected int vida;
 	protected int movimientos;
 	protected EstadoUnidad estadoUnidad;
+	protected Defensa defensa;
 	protected Ataque ataque;
 	protected TipoMovimiento tipoMovimiento;
 
@@ -28,13 +29,14 @@ public abstract class Unidad implements Pieza,Atacable {
 		this.movimientos = movimientos;
 		this.tipoMovimiento = new Terrestre();
 		this.estadoUnidad = new Estable();
+		this.defensa = new DefensaNormal();
 	}
 	public Unidad(int vida, int movimientos, TipoMovimiento tipoMovimiento){
 		this(vida,movimientos);
 		this.tipoMovimiento = tipoMovimiento;
 	}
 	public void contaminar() {
-		this.estadoUnidad = new Contaminado();
+		this.defensa = new DefensaCorroida();
 	}
 
 	public int getVida() {
@@ -51,7 +53,7 @@ public abstract class Unidad implements Pieza,Atacable {
 	};
 	// https://docs.google.com/presentation/d/1lf1sGq9iIxYKDetrzGbqh8L9fd5YhxZXutqcoW9jrlM/edit?slide=id.g52d1aa7109_0_15#slide=id.g52d1aa7109_0_15
 	public void recibirDaño(int puntos) {
-		this.vida -= this.estadoUnidad.calcularDañoRecibido(puntos);
+		this.vida -= this.defensa.calcularDanioRecibido(puntos);
 		if (this.vida<=0){
 			this.estadoUnidad = new Muerta();
 		}
@@ -66,23 +68,14 @@ public abstract class Unidad implements Pieza,Atacable {
 		this.estadoUnidad = new Sumergido();
 	}
 
-	public void estabilizar() {
-		this.estadoUnidad = new Estable();
-	}
-
 	public boolean puedeAtacar() {
         return this.estadoUnidad.puedeAtacar();
     }
 
-	public EstadoUnidad obtenerEstado() {
-		return this.estadoUnidad;
-	}
-
 	public boolean estaContaminado() {
-		return this.estadoUnidad.estaContaminado();
+		return this.defensa.estaContaminada();
 	}
 
-	// viola lod
 	public void atacar(Tablero tablero, Coordenada coordenada) {
 		Casilla origen = tablero.obtenerCasilla(this);
 		Trayectoria trayectoria = tablero.crearTrayectoria(origen.getCoordenada(), coordenada);
@@ -120,6 +113,6 @@ public abstract class Unidad implements Pieza,Atacable {
     public abstract String nombre();
 
 	public void salirDelAgua() {
-		//TODO
+		//TODO o quitar
 	}
 }
