@@ -3,6 +3,7 @@ package edu.fiuba.algo3.modelo.veks;
 import edu.fiuba.algo3.modelo.Casilla;
 import edu.fiuba.algo3.modelo.Coordenada;
 import edu.fiuba.algo3.modelo.Seleccionador;
+import edu.fiuba.algo3.modelo.estadosUnidad.Muerta;
 import edu.fiuba.algo3.modelo.unidades.TerrestreVek;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 import edu.fiuba.algo3.modelo.veks.comportamiento.*;
@@ -12,7 +13,6 @@ import java.util.List;
 
 public class Vek extends Unidad {
 	AnuncioDeAtaque anuncioAtaque;
-	private final EvaluadorVek evaluadorOpciones = new EvaluadorVek();
 
 	// Temporal
 	public Vek() {
@@ -25,11 +25,6 @@ public class Vek extends Unidad {
 		this.anuncioAtaque = new AnuncioNulo();
 		this.ataque = new AtaqueNulo();
 		this.tipoMovimiento = new TerrestreVek();
-	}
-
-	@Override
-	public void entrarEn(Casilla casilla) {
-		casilla.aplicarEfecto(this);
 	}
 
 	@Override
@@ -50,7 +45,7 @@ public class Vek extends Unidad {
 
 	@Override
     public void sumergir() {
-        this.recibirDaño(this.vida); 
+        this.estadoUnidad = new Muerta();
     }
 
     public AnuncioDeAtaque anunciarAtaque(Coordenada objetivo) {
@@ -60,7 +55,7 @@ public class Vek extends Unidad {
 
 	public AnuncioDeAtaque tomarDecision(List<Opcion> opciones) {
 		// la estrategia evaluador decide que opcion es la mejor
-		return this.evaluadorOpciones.tomarDecision(opciones,this);
+		return new EvaluadorVek().tomarDecision(opciones,this);
 	}
 
 }

@@ -9,4 +9,8 @@ public interface TipoMovimiento {
     boolean puedeTerminarEnAcido();
 
     boolean puedeTerminarEnAgua();
+
+    default void sobreAgua(Unidad unidad) {}
+    default void sobreAcido(Unidad unidad) {}
+    default void sobreSuelo(Unidad unidad) {}
 }

@@ -7,15 +7,6 @@ import edu.fiuba.algo3.modelo.empujes.EmpujeEfectivo;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
 public class Estable extends EstadoUnidad {
-	@Override
-	public int calcularDañoRecibido(int dañoBase) {
-		return dañoBase;
-	}
-
-	@Override
-	public int calcularDañoAtaque(int dañoBase) {
-		return dañoBase;
-	}
 
 	@Override
 	public boolean puedeAtacar() {
@@ -23,17 +14,11 @@ public class Estable extends EstadoUnidad {
 	}
 
 	@Override
-	public void aplicarA(Unidad unidad) {
-		unidad.estabilizar();
-	}
-
-	@Override
-	public boolean estaContaminado() {
-		return false;
-	}
-
-	@Override
 	public boolean estaDestruida() {
 		return false;
+	}
+	@Override
+	public EstadoUnidad sumergir(){
+		return new Sumergido();
 	}
 }

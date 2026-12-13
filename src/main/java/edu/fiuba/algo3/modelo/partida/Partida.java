@@ -86,6 +86,7 @@ public class Partida extends Observable {
 
     public void resolverEmergencia() {
         tablero.resolverEmergencia();
+        limpiarTableroDeUnidadesMuertas();
     }
 
     private void verificarGameOver() {
@@ -140,8 +141,8 @@ public class Partida extends Observable {
     }
 
     public void terminarTurno(){
-        this.faseActual = this.faseActual.terminarTurno();
         limpiarTableroDeUnidadesMuertas();
+        this.faseActual = this.faseActual.terminarTurno();
 
         while (!this.esGameOver && !this.faseActual.esperaJugador()) {
             this.faseActual = this.faseActual.avanzarFase(this);
