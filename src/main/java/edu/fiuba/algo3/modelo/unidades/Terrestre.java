@@ -22,4 +22,19 @@ public class Terrestre implements TipoMovimiento{
     public boolean puedeTerminarEnAgua() {
         return true;
     }
+
+    @Override
+    public void sobreAgua(Unidad unidad) {
+        unidad.sumergir();
+    }
+
+    @Override
+    public void sobreAcido(Unidad unidad) {
+        unidad.contaminar();
+    }
+
+    @Override
+    public void sobreSuelo(Unidad unidad) {
+        //TODO
+    }
 }

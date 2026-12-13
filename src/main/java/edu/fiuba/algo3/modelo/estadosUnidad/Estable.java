@@ -13,11 +13,6 @@ public class Estable extends EstadoUnidad {
 	}
 
 	@Override
-	public int calcularDañoAtaque(int dañoBase) {
-		return dañoBase;
-	}
-
-	@Override
 	public boolean puedeAtacar() {
 		return true;
 	}

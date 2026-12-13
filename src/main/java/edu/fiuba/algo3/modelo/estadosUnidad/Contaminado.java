@@ -10,11 +10,6 @@ public class Contaminado extends EstadoUnidad {
 		return 2 * dañoBase;
 	}
 	@Override
-	public int calcularDañoAtaque(int dañoBase) {
-		return dañoBase;
-	}
-
-	@Override
 	public boolean puedeAtacar() {
 		return true;
 	}

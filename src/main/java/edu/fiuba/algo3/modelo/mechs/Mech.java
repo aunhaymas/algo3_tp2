@@ -127,4 +127,5 @@ public class Mech extends Unidad {
 		this.yaAtaco = false;
 		this.yaCanceloMovimiento = false;
 	}
+
 }

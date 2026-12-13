@@ -14,7 +14,6 @@ public abstract class Unidad implements Pieza,Atacable {
 	protected int vida;
 	protected int movimientos;
 	protected EstadoUnidad estadoUnidad;
-	private Casilla casillaActual;
 	protected Ataque ataque;
 	protected TipoMovimiento tipoMovimiento;
 
@@ -100,7 +99,6 @@ public abstract class Unidad implements Pieza,Atacable {
 
 	@Override
     public void entrarEn(Casilla casilla) {
-        this.casillaActual = casilla;
         casilla.aplicarEfecto(this);
     }
 	public boolean puedeTransitar(Casilla casilla){
@@ -120,4 +118,8 @@ public abstract class Unidad implements Pieza,Atacable {
 	}
 
     public abstract String nombre();
+
+	public void salirDelAgua() {
+		//TODO
+	}
 }

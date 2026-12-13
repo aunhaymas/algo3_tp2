@@ -11,12 +11,6 @@ public class Sumergido extends EstadoUnidad {
 	public int calcularDañoRecibido(int dañoBase) {
 		return dañoBase;
 	}
-
-	@Override
-	public int calcularDañoAtaque(int dañoBase) {
-		return 0;
-	}
-
 	@Override
     public boolean puedeAtacar() {
         return false;

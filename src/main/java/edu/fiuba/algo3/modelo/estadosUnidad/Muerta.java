@@ -13,11 +13,6 @@ public class Muerta extends EstadoUnidad {
     }
 
     @Override
-    public int calcularDañoAtaque(int dañoBase) {
-        return 0;
-    }
-
-    @Override
     public boolean puedeAtacar() {
         return false;
     }
@@ -37,8 +32,4 @@ public class Muerta extends EstadoUnidad {
         return true;
     }
 
-    @Override
-    public Empuje calcularEmpuje(Ataque ataque, Coordenada origen) {
-        return new EmpujeNulo();
-    }
 }

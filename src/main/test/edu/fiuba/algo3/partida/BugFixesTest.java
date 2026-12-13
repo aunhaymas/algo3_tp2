@@ -3,6 +3,7 @@ package edu.fiuba.algo3.partida;
 import edu.fiuba.algo3.modelo.Casilla;
 import edu.fiuba.algo3.modelo.Coordenada;
 import edu.fiuba.algo3.modelo.RedElectrica;
+import edu.fiuba.algo3.modelo.Trayectoria;
 import edu.fiuba.algo3.modelo.ataques.DanioColision;
 import edu.fiuba.algo3.modelo.mechs.Mech;
 import edu.fiuba.algo3.modelo.mechs.MechDeCombate;
@@ -12,6 +13,7 @@ import edu.fiuba.algo3.modelo.partida.Partida;
 import edu.fiuba.algo3.modelo.tablero.LectorArchivo;
 import edu.fiuba.algo3.modelo.tablero.ParserTablero;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.modelo.terrenos.Agua;
 import edu.fiuba.algo3.modelo.terrenos.TerrenosFactory;
 import edu.fiuba.algo3.modelo.unidades.ParserUnidades;
 import edu.fiuba.algo3.modelo.unidades.PiezaEdificio;
@@ -19,6 +21,7 @@ import edu.fiuba.algo3.modelo.unidades.UnidadesFactory;
 import edu.fiuba.algo3.modelo.veks.Saltador;
 import edu.fiuba.algo3.modelo.veks.Vek;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestReporter;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -82,5 +85,16 @@ public class BugFixesTest {
         partida.terminarTurno(); // terminamos turno normalmente
         partida.terminarTurno(); // aca se produce el bug
 
+    }
+    @Test
+    void mechSeMueveDesdeAguaASueloYpuedeAtacar(){
+        Mech mechCombate = new MechDeCombate();
+        Casilla agua = new Casilla(new Coordenada(0,0),new Agua());
+        Casilla suelo = Casilla.crearEn(0,1);
+        Casilla objetivo = Casilla.crearEn(0,2);
+        agua.recibirPieza(mechCombate);
+        Trayectoria camino = new Trayectoria(List.of(agua,suelo));
+        mechCombate.moverseA(camino);
+        mechCombate.atacar(objetivo);
     }
 }
