@@ -41,6 +41,10 @@ public class VistaTablero implements Observer {
             if (partida.mechCoordenadaSeleccionada(casilla.obtenerCoordenada())) {
                 casilla.resaltar(Color.DARKRED);
             }
+            System.out.println("Coordenada es Selecta: " + partida.esCasillaSecundaria(casilla.obtenerCoordenada()));
+            if (partida.esCasillaSecundaria(casilla.obtenerCoordenada())) {
+                casilla.resaltar(Color.DARKGREEN);
+            }
             if (partida.coordenadaEsObjetivoDeAlguno(casilla.obtenerCoordenada())) {
                 casilla.resaltar(Color.RED);
             }
