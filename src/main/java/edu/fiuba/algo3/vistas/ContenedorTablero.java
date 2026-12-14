@@ -6,12 +6,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.image.Image;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundImage;
-import javafx.scene.layout.BackgroundPosition;
-import javafx.scene.layout.BackgroundRepeat;
-import javafx.scene.layout.BackgroundSize;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import java.net.URL;
 
@@ -37,10 +32,10 @@ public class ContenedorTablero extends VBox {
         this.stage = stage;
         this.partida = partida;
 
-        this.setAlignment(Pos.CENTER);
-        this.setPadding(new Insets(25));
+        //this.setAlignment(Pos.CENTER);
+        //this.setPadding(new Insets(25));
 
-        this.canvasTablero = new Canvas(480, 480);
+        //this.canvasTablero = new Canvas(480, 480);
         VistaTablero vistaTablero = new VistaTablero(partida, partida.obtenerTablero(), canvasTablero);
         partida.agregarObserver(vistaTablero);
 
@@ -50,7 +45,20 @@ public class ContenedorTablero extends VBox {
 
         partida.avanzarFase();
 
-        this.getChildren().setAll(this.canvasTablero, panelBotones,panelEstado);
+        PanelDeReferencias panelDeReferencias = new PanelDeReferencias();
+        this.imprimirEstadoDelJuegoConPanelDeReferencias(panelEstado, panelDeReferencias);
+
+        //this.getChildren().setAll(this.canvasTablero, panelBotones,panelEstado);
+    }
+
+    private void imprimirEstadoDelJuegoConPanelDeReferencias(PanelEstadoPartida panelEstado, PanelDeReferencias panelReferencias) {
+        VBox columnaJuego = new VBox(15, this.canvasTablero, panelBotones, panelEstado);
+        columnaJuego.setAlignment(Pos.CENTER);
+
+        HBox filaPrincipal = new HBox(25, columnaJuego, panelReferencias);
+        filaPrincipal.setAlignment(Pos.CENTER);
+
+        this.getChildren().setAll(filaPrincipal);
     }
 
     private void configurarFondo() {
