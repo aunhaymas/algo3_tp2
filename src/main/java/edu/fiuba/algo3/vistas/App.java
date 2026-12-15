@@ -49,7 +49,7 @@ public class App extends Application {
         );
 
         ContenedorTablero contenedorTablero = new ContenedorTablero(stage, partida);
-        var scene = new Scene(contenedorTablero, 640, 640);
+        var scene = new Scene(contenedorTablero, 780, 640);
 
         ContenedorBienvenido contenedorBienvenido = new ContenedorBienvenido(stage, scene);
         var bienvenida = new Scene(contenedorBienvenido, 480, 220);

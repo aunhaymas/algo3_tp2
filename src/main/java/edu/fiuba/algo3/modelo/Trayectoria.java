@@ -86,4 +86,8 @@ public class Trayectoria {
         Collections.reverse(casillasInvertidas);
         return new Trayectoria(casillasInvertidas,direccion.invertir());
     }
+
+    public Casilla obtenerCasilla(int indice){
+        return casillas.get(indice);
+    }
 }

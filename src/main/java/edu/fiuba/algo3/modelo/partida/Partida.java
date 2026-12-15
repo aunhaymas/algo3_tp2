@@ -1,5 +1,6 @@
 package edu.fiuba.algo3.modelo.partida;
 
+import edu.fiuba.algo3.modelo.Casilla;
 import edu.fiuba.algo3.modelo.Coordenada;
 import edu.fiuba.algo3.modelo.Observable;
 import edu.fiuba.algo3.modelo.RedElectrica;
@@ -21,6 +22,7 @@ public class Partida extends Observable {
     private boolean esGameOver;
     private boolean sePerdio;
     private int veksEliminados;
+    private Coordenada coordenadaSecundaria;
 
 
     public Partida(Tablero tablero) {
@@ -129,6 +131,20 @@ public class Partida extends Observable {
         this.faseActual.moverMech(tablero, destino);
         notificarTodos();
     }
+
+    public void seleccionarCasillaSecundaria(Coordenada coordenada) {
+        coordenadaSecundaria = coordenada;
+        notificarTodos();
+    }
+
+    public boolean esCasillaSecundaria(Coordenada coordenada) {
+        if (coordenadaSecundaria == null) {
+            return false;
+        } else {
+            return (coordenada.getX() == coordenadaSecundaria.getX()) && (coordenada.getY() == coordenadaSecundaria.getY());
+        }
+    }
+
     public void atacar(Coordenada objetivo){
         this.faseActual.atacar(this.tablero, objetivo);
         limpiarTableroDeUnidadesMuertas();
