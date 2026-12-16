@@ -26,15 +26,12 @@ public class Casilla implements Atacable,Seleccionable{
         return new Casilla(new Coordenada(x,y));
     }
     public Casilla(Coordenada coordenada) {
-        this.coordenada=coordenada;
-        this.estado = new EstadoVacia();
-        this.terrenoCasilla=new Suelo();
-        limpiarCasilla();
+        this(coordenada,new Suelo());
     }
     public Casilla(Coordenada coordenada, TipoTerreno terreno) {
         this.coordenada=coordenada;
         this.terrenoCasilla=terreno;
-        limpiarCasilla();
+        this.estado = new EstadoVacia();
     }
 
     public void setTablero(Tablero tablero) {
