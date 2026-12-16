@@ -26,8 +26,7 @@ import org.mockito.Mockito;
 import java.nio.file.Path;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class BugFixesTest {
 
@@ -149,5 +148,20 @@ public class BugFixesTest {
         comando.deshacer();
         emergencia.resolverEmergencia();
         assertTrue(emergencia.tiene(luciernaga));
+    }
+    @Test
+    void mechEnCasillaEmergenciaDebeRecibirDanioDeColisionSiOtraPiezaEsEmpujadaHaciaEl(){
+        Mech mechArtilleria = new MechDeArtilleria();
+        Casilla casillaSaltador = Casilla.crearEn(0,1);
+        Casilla emergencia = Casilla.crearEn(0,2);
+        Vek luciernaga = new Luciernaga();
+        Vek saltador = new Saltador();
+
+        casillaSaltador.recibirPieza(saltador);
+        emergencia.emergencia(luciernaga);
+        emergencia.recibirPieza(mechArtilleria);
+        casillaSaltador.empujarA(emergencia);
+        assertEquals(1,mechArtilleria.getVida());
+        assertEquals(1,saltador.getVida());
     }
 }
