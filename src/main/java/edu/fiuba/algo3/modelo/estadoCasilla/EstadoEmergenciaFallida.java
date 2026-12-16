@@ -22,10 +22,8 @@ public class EstadoEmergenciaFallida implements EstadoCasilla {
 
     @Override
     public EstadoCasilla recibirEmpuje(Casilla origen, Casilla destino, Pieza pieza) {
-        //no hace nada aunque estaría bueno ver si hay un caso donde empujen otra pieza a esta casilla
-        //donde ya hay otra pieza.
-
-        //mmmh, creo que no deberia pasar
+        destino.recibirAtaque(new DanioColision());
+        origen.recibirAtaque(new DanioColision());
         return this;
     }
 
