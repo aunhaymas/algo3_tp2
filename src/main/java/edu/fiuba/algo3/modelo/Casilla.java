@@ -163,7 +163,6 @@ public class Casilla implements Atacable,Seleccionable{
             destino.getCoordenada().throwPosicionOcupada();
         }
         destino.recibirPieza(this.removerPieza());
-        this.limpiarCasilla();
     }
 
     public void empujar(Direccion direccion) {
