@@ -1,11 +1,9 @@
 package edu.fiuba.algo3.partida;
 
-import edu.fiuba.algo3.modelo.Casilla;
-import edu.fiuba.algo3.modelo.Coordenada;
-import edu.fiuba.algo3.modelo.RedElectrica;
-import edu.fiuba.algo3.modelo.Trayectoria;
+import edu.fiuba.algo3.modelo.*;
 import edu.fiuba.algo3.modelo.ataques.DanioColision;
 import edu.fiuba.algo3.modelo.mechs.Mech;
+import edu.fiuba.algo3.modelo.mechs.MechDeArtilleria;
 import edu.fiuba.algo3.modelo.mechs.MechDeCombate;
 import edu.fiuba.algo3.modelo.partida.ArmadorDePartida;
 import edu.fiuba.algo3.modelo.partida.CosechadorDeBajas;
@@ -18,6 +16,7 @@ import edu.fiuba.algo3.modelo.terrenos.TerrenosFactory;
 import edu.fiuba.algo3.modelo.unidades.ParserUnidades;
 import edu.fiuba.algo3.modelo.unidades.PiezaEdificio;
 import edu.fiuba.algo3.modelo.unidades.UnidadesFactory;
+import edu.fiuba.algo3.modelo.veks.Luciernaga;
 import edu.fiuba.algo3.modelo.veks.Saltador;
 import edu.fiuba.algo3.modelo.veks.Vek;
 import org.junit.jupiter.api.Test;
@@ -133,5 +132,22 @@ public class BugFixesTest {
         Trayectoria camino = new Trayectoria(List.of(agua,suelo));
         mechCombate.moverseA(camino);
         mechCombate.atacar(objetivo);
+    }
+
+    @Test
+    void mechSeMueveACasillaEmergenciaYCancelaSuMovimiento(){
+        Mech mechArtilleria = new MechDeArtilleria();
+        Casilla origen = Casilla.crearEn(0,0);
+        Casilla suelo = Casilla.crearEn(0,1);
+        Casilla emergencia = Casilla.crearEn(0,2);
+        Vek luciernaga = new Luciernaga();
+        origen.recibirPieza(mechArtilleria);
+        ComandoMover comando = new ComandoMover(mechArtilleria,new Trayectoria(List.of(origen,suelo,emergencia)));
+
+        emergencia.emergencia(luciernaga);
+        comando.ejecutar();
+        comando.deshacer();
+        emergencia.resolverEmergencia();
+        assertTrue(emergencia.tiene(luciernaga));
     }
 }

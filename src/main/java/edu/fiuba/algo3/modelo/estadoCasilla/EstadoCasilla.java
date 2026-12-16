@@ -27,4 +27,6 @@ public interface EstadoCasilla {
     EstadoCasilla resolverEmergenciaIniciarTurno();
 
     void serSeleccionadoPor(Seleccionador seleccionador);
+
+    default EstadoCasilla limpiarCasilla(){return new EstadoVacia();}
 }

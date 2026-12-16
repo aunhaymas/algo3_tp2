@@ -138,7 +138,7 @@ public class Casilla implements Atacable,Seleccionable{
         return origen.direccionA(this.coordenada);
     }
     private void limpiarCasilla(){
-        this.estado = new EstadoVacia();
+        this.estado = this.estado.limpiarCasilla();
     }
 
     public void aplicarEfecto(Unidad unidad) {

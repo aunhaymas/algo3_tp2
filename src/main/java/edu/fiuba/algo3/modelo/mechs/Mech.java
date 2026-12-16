@@ -37,12 +37,7 @@ public class Mech extends Unidad {
 		this.ataque = ataque;
 	}
 
-	@Override
-	public void entrarEn(Casilla casilla) {
-		casilla.aplicarEfecto(this);
-	}
-
-	@Override
+    @Override
 	public String nombre() {
 		return "Mech";
 	}

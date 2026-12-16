@@ -10,17 +10,18 @@ import edu.fiuba.algo3.modelo.unidades.Pieza;
 import edu.fiuba.algo3.modelo.veks.Vek;
 
 public class EstadoEmergencia implements EstadoCasilla{
-    private final Pieza pieza;
+    private Pieza ocupante = null;
+    private final Pieza vekEnterrado;
 
-    public EstadoEmergencia(Pieza pieza) {
-        this.pieza = pieza;
+    public EstadoEmergencia(Pieza vekEnterrado) {
+        this.vekEnterrado = vekEnterrado;
     }
 
     @Override
     public EstadoCasilla recibirEmpuje(Casilla origen, Casilla destino, Pieza pieza) {
         origen.moverContenidoA(destino);
         pieza.notificarEmpuje(origen.direccionA(destino));
-        return new EstadoEmergenciaFallida(pieza);
+        return new EstadoEmergenciaFallida(pieza,vekEnterrado);
     }
 
     @Override
@@ -55,16 +56,22 @@ public class EstadoEmergencia implements EstadoCasilla{
 
     @Override
     public EstadoCasilla recibirPieza(Pieza pieza,Casilla casilla) {
-        return new EstadoEmergenciaFallida(pieza);
+        return new EstadoEmergenciaFallida(pieza,vekEnterrado);
     }
 
     @Override
     public EstadoCasilla resolverEmergenciaIniciarTurno() {
-        return new EstadoOcupada(this.pieza);
+        return new EstadoOcupada(this.vekEnterrado);
     }
 
     @Override
     public void serSeleccionadoPor(Seleccionador seleccionador) {
 
+    }
+
+
+    @Override
+    public EstadoCasilla limpiarCasilla() {
+        return this;
     }
 }

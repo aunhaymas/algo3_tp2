@@ -13,15 +13,19 @@ import edu.fiuba.algo3.modelo.veks.Vek;
 
 public class EstadoEmergenciaFallida implements EstadoCasilla {
     private final Pieza pieza;
+    private final Pieza vekEnterrado;
 
-    public EstadoEmergenciaFallida(Pieza pieza) {
+    public EstadoEmergenciaFallida(Pieza pieza, Pieza vekEnterrado) {
         this.pieza = pieza;
+        this.vekEnterrado = vekEnterrado;
     }
 
     @Override
     public EstadoCasilla recibirEmpuje(Casilla origen, Casilla destino, Pieza pieza) {
         //no hace nada aunque estaría bueno ver si hay un caso donde empujen otra pieza a esta casilla
         //donde ya hay otra pieza.
+
+        //mmmh, creo que no deberia pasar
         return this;
     }
 
@@ -70,5 +74,10 @@ public class EstadoEmergenciaFallida implements EstadoCasilla {
     @Override
     public void serSeleccionadoPor(Seleccionador seleccionador) {
         pieza.serSeleccionadoPor(seleccionador);
+    }
+
+    @Override
+    public EstadoCasilla limpiarCasilla() {
+        return new EstadoEmergencia(this.vekEnterrado);
     }
 }

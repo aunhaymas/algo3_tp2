@@ -50,7 +50,7 @@ public class EstadoOcupada implements EstadoCasilla{
 
     @Override
     public EstadoCasilla emergencia(Vek vek){
-        return new EstadoEmergenciaFallida(this.pieza);
+        return new EstadoEmergenciaFallida(this.pieza,vek);
     }
 
     @Override
